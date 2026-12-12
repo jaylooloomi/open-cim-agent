@@ -1,5 +1,7 @@
 # Open Machining Agent｜開源加工 Agent
 
+[前端設計圖集與逐張圖說](docs/images/README.md)
+
 把「零件圖 → 候選工序與刀路 → G-code → 獨立回讀 → 殘料與功能判定」做成 Agent 可重跑的加工沙盒。第一版專注三軸、單面、一般民用測件；不追求任意 STEP 一鍵上機。
 
 > **狀態：架構草案。** 下列成果是先前獨立實驗，不代表本倉庫已整合、已在機台試切或已通過量產驗收。本倉庫未綁定機台、不自動下發加工指令。開源是方向，本專案目前版本的自有內容採 [GNU GPLv3（GPL-3.0-only）](LICENSE)；第三方工具與原始資料仍依各自授權。先前已按 [MIT 授權公開的版本](https://github.com/jaylooloomi/open-machining-agent/blob/288f09f15c4273084df106f1cd1d8ac3d206d58b/LICENSE)不受此次變更追溯影響。
