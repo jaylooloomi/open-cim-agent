@@ -1,6 +1,6 @@
 # Open Machining Agent | CNC machining and mold manufacturing · CNC 加工與模具製造
 
-[Live demo · 線上體驗](https://jaylooloomi.github.io/open-machining-agent/) · [English](#english) · [繁體中文](#繁體中文) · [Quick start · 快速開始](#quick-start) · [License · 授權](LICENSE)
+[Live demo · 線上體驗](https://jaylooloomi.github.io/open-cim-agent/) · [English](#english) · [繁體中文](#繁體中文) · [Quick start · 快速開始](#quick-start) · [License · 授權](LICENSE)
 
 ## English
 
@@ -10,7 +10,7 @@
 
 ### Try a mold inspection and rework cycle
 
-1. Open the [demo](https://jaylooloomi.github.io/open-machining-agent/) and choose **M-014**, the sensor housing mold. In the control board, select **P-02** and inspect pocket **F-03**.
+1. Open the [demo](https://jaylooloomi.github.io/open-cim-agent/) and choose **M-014**, the sensor housing mold. In the control board, select **P-02** and inspect pocket **F-03**.
 2. Compare the simulated coordinate measuring machine (CMM) reading of **7.94 mm** with the **8.00 mm** target. Follow the inspection hold through the workflow and engineering workbench.
 3. In the 3D cell, approve and complete the simulated rework, then run the inspection again. Check that the reading changes to **8.00 mm** across the four views. The [prototype guide](prototype/README.md) documents the controls and the [browser tests](prototype/test_demo.py) exercise both examples.
 
@@ -34,7 +34,7 @@ The [report](rev-c/out/report.json) records zero overlap between the product and
 
 ### 用 M-014 感測器外殼模具走一次檢驗與返工
 
-1. 開啟[線上原型](https://jaylooloomi.github.io/open-machining-agent/)，選擇 **M-014**。在工廠總覽選取 **P-02**，查看 **F-03** 凹槽。
+1. 開啟[線上原型](https://jaylooloomi.github.io/open-cim-agent/)，選擇 **M-014**。在工廠總覽選取 **P-02**，查看 **F-03** 凹槽。
 2. 比較三次元量測機（CMM）的模擬讀值 **7.94 mm** 與設計深度 **8.00 mm**。切換到流程管理與工程工作台，查看組模暫停的原因。
 3. 在 3D 產線開啟檢驗關卡，核准並派發返工，完成後執行模擬複測。確認四個畫面的讀值同步更新為 **8.00 mm**。詳見[操作手冊](prototype/README.md)與[案例測試](prototype/test_demo.py)。
 
