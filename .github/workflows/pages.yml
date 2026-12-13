@@ -70,7 +70,7 @@ jobs:
           if [ "$latest" != "$(git rev-parse HEAD)" ]; then
             gh api --method POST "$builds"
           fi
-          url="https://jaylooloomi.github.io/open-machining-agent"
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
           for attempt in {1..24}; do
             if curl -fsSL --max-time 20 "$url/version.txt?v=$GITHUB_SHA-$attempt" -o ../version &&
                cmp version.txt ../version &&
