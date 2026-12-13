@@ -61,3 +61,11 @@ python test_demo.py 會在兩個案例檢查四分頁、分組收合、流程節
 先執行 `python build.py`，再執行 `python test_buttons.py`。報告 `buttons.csv` 記錄兩個案例四頁的主畫面、底部導覽、AI 側欄與相異的彈窗。測試會先確認按鈕中心可命中，再用瀏覽器 DOM click 觸發事件，以介面、提示、檔案選擇或彈窗的變化判斷回應。相同標題和按鈕組合的彈窗只測一次，最多續點三層。此測試隔離 WebGL，無法單獨證明內容語意、真實滑鼠事件順序或場景操作正確。
 
 另用 `python test_demo.py` 檢查搜尋後第一次點擊、AI 發送、跨頁操作與關卡狀態，用 `python test_scene.py` 驗證 WebGL 取景、選取、分割及時間軸。沙盒將部分操作存於瀏覽器 localStorage，重新整理未必清空。要還原目前案例請用工作區選單的重置功能。
+
+## 語系與模型來源
+
+首頁右上角或專案底列可切換繁體中文、简体中文、English、日本語、한국어。瀏覽器保留語言偏好。工程代號、圖片內的原文與部分資料內容維持原樣。執行 `python test_languages.py` 可檢查兩個案例的五語版面。該測試略過 WebGL，實際渲染與選取另由 `python test_scene.py` 檢查。
+
+機械手臂採 [ROS-Industrial KR 120 R2500 pro](https://github.com/ros-industrial/kuka_experimental/tree/8d9292b04a22628b1b78d989e2ddd3abb913bf92/kuka_kr120_support) 的七件視覺網格與關節原點。姿態固定，夾爪為示意。授權見 design/NOTICE.txt。M-014 的模仁由 CadQuery 建模。建置已包含預產生的 design/meshes.json，如需重新生成，安裝 CadQuery、trimesh、pycollada 後執行 `python design/geometry.py /path/to/kuka_experimental`。
+
+產線尺規顯示參考 XYZ 行程（mm），場景單位為 25 mm。Makino F5 900 × 500 × 450、Sodick AG40L 400 × 300 × 270、ALN400G 400 × 300 × 250、Mitutoyo CRYSTA-Apex S574 500 × 700 × 400 均為待核對的展示參數。機殼、治具與托盤有簡化，產線工件為放大顯示。無法用來規劃實機安裝或驗證可達性。

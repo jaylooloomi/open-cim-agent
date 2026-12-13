@@ -34,7 +34,7 @@ const warn=j=>j.phase===3
 const pill=(x,c='')=>`<mark class="${c}">${x}</mark>`
 const badge=j=>pill(status[j.phase],warn(j)?'warn':j.phase===6?'good':j.phase===0?'':'blue')
 function save(){if(landing||project)return;try{localStorage.setItem(key,JSON.stringify(S))}catch{toast('此瀏覽器無法儲存，狀態只保留在本頁')}}
-function toast(msg){$('output').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('output').textContent='',2600)}
+function toast(msg){$('output').textContent=tr(msg);clearTimeout(timer);timer=setTimeout(()=>$('output').textContent='',2600)}
 function select(n){S.part=n;S.feat=0;station=-1;model=[-1,-1];cam={};S.fold[n>=16?1:0]=false}
 function action(j=job()){return actions[j.phase]?btn('advance',actions[j.phase],'arrow-right','primary'):pill('本件量測通過','good')}
 function checkpoint(){
@@ -242,7 +242,7 @@ function render(){
  else $('#app').innerHTML=`<header>${homeBrand()}<nav>${modes.map((n,i)=>btn('goto:0:'+i,n,icons[i],S.panes[0]===i?'active':'')).join('')}</nav><div class="line">${['square','columns-2','rows-2'].map((ic,i)=>btn('split:'+i,'',ic,S.split===i?'active':'',['單一視窗','左右分割','上下分割'][i])).join('')}${!S.split&&innerWidth>=1080?btn('compact','精簡','','','返回設計檢視'):''}${btn('swap','','arrow-left-right','','交換視窗')}${btn('full','','maximize','','全螢幕')}${btn('ai','AI','sparkles',S.ai?'active':'')}${btn('reset','','rotate-ccw','','重置示範')}</div></header>
  <div class="context"><select id="orders">${opts(orders.map((n,i)=>'MO-00'+(i+1)+'　'+n),S.order)}</select><span>${label()}　/　${features()[S.feat]}</span>${badge(job())}<b></b>${pill('離線模擬 · '+time(S.clock))}</div>
  <div id="desk"><main class="s${S.split}">${panes.map((p,k)=>`<div class="pane ${p>=2?'dark':''}">${S.split?`<div class="panehead">${icon(icons[p])}<select data-pane="${k}">${opts(modes,p)}</select><small>同步選取 · ${ids[S.part]}</small>${btn('only:'+k,'','expand','','放大此頁')}</div>`:''}${[overview,workflow,bench,factory][p](k)}</div>`).join('<div id="divider"></div>')}</main>${S.ai?ai():''}</div>`
- fit();filterRows();lucide.createIcons();all('.viewport').forEach(mount)
+ localUI();fit();filterRows();lucide.createIcons();all('.viewport').forEach(mount)
  const still=$('.model')
  if(still){
  still.onwheel=e=>{e.preventDefault();live=true;cam[0]={zoom:e.deltaY<0?1.2:.8};render()}
@@ -263,7 +263,7 @@ function tick(count){
  render()
 }
 function modal(content){
- const el=$('dialog');el.innerHTML=content+btn('close','關閉');el.showModal();lucide.createIcons()
+ const el=$('dialog');el.innerHTML=content+btn('close','關閉');localize(el);el.showModal();lucide.createIcons()
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-a]');if(!el)return

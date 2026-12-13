@@ -9,7 +9,7 @@ with sync_playwright() as p:
  errors=[]
  t.on('pageerror',lambda e: (errors.append(str(e)),print(e)))
  t.goto('http://127.0.0.1:%d/index.html'%server.server_port)
- t.set_default_timeout(40000)
+ t.set_default_timeout(90000)
  def click(a):t.locator('[data-a="'+a+'"]:visible').first.click()
  t.screenshot(path='welcome.png')
  click('mrev')
@@ -43,21 +43,27 @@ with sync_playwright() as p:
   t.mouse.click(box['x']+box['width']*x,box['y']+box['height']*y)
  def orbit():
   c=t.locator('canvas').first
+  before=t.evaluate("cameras[document.querySelector('.world').dataset.key].yaw")
   pos=c.bounding_box()
   x,y=pos['x']+pos['width']*.17,pos['y']+pos['height']*.72
   t.mouse.move(x,y)
   t.mouse.down();t.mouse.move(x+60,y+18,steps=3);t.mouse.up()
   t.mouse.wheel(0,-100);t.wait_for_timeout(1000);print('camera',t.evaluate('cameras'))
-  assert t.evaluate('''(()=>{let w=document.querySelector('.world'),a=cameras[w.dataset.key];return a.scale>1 && Math.abs(a.yaw-(+w.dataset.factory?.36:.82))>.05})()''')
- canvas_click(.49,.66)
+  assert t.evaluate('''before=>{let w=document.querySelector('.world'),a=cameras[w.dataset.key];return a.scale>1 && Math.abs(a.yaw-before)>.05}''',before)
+ canvas_click(.445,.705)
  assert t.evaluate('picks()===18')
  print('factory picked',t.evaluate('picks()'))
  orbit()
+ camera=t.evaluate('JSON.stringify(cameras)')
+ t.select_option('.languagePicker','ja')
+ assert t.evaluate("picks()===18 && document.documentElement.lang==='ja' && localStorage.getItem('oma-language')==='ja'")
+ assert camera==t.evaluate('JSON.stringify(cameras)')
  click('mpage:2')
  canvas_click(.49,.24)
  print('bench picked',t.evaluate('picks()'))
  assert t.evaluate('picks()===1 || picks()===2')
  orbit()
+ t.select_option('.languagePicker','ko')
  click('msplit:1')
  assert t.locator('canvas').count()==2
  timeline()

@@ -243,7 +243,7 @@ function mAsk(){
  if(!draft.trim()){toast('請輸入問題或選擇上方的快速查詢');$('.ask textarea')?.focus();return}
  const r=result14()
  const demo=demoState()
- const reply=/排程|幾點|時段/.test(draft)?'OP 10 至 OP 50 預排 '+demoRoute()[0].slot.slice(0,5)+' 至 '+demoRoute()[4].slot.slice(-5)+'，'+(demo.approved?'製程已確認。':'製程尚未確認。'):/刀具|版本|編程/.test(draft)?'編程 r0'+demo.nc+' · '+['T01','T02',rev?'E01':'E-01'][demo.cutter]+' · 回放完成 '+demo.sim+'/5。':rev?partName(S.part)+' · '+(job()?machines[loc(job())]+' '+status[job().phase]:'產品設計')+'。公模雙肋槽干涉 '+rcStatus().meas+' mm³。':/工時|多久|時間/.test(draft)?'五道工序的預估工時合計 1.68 小時，不含排隊與返工。':/偏差|為什麼|原因/.test(draft)?'目標 8.00 mm，偏差 '+r.diff+' mm。'+(r.done?'複測合格。':'審查返工後才能進入複測。'):/電極|零件|BOM/i.test(draft)?kit.join('、'):'P-02 位於 '+r.station+'，F-03 深度 '+r.meas+' mm。下一步：'+r.next+'。'
+ const reply=/排程|幾點|時段|几点|时段|schedule|予定|日程|일정/i.test(draft)?'OP 10 至 OP 50 預排 '+demoRoute()[0].slot.slice(0,5)+' 至 '+demoRoute()[4].slot.slice(-5)+'，'+(demo.approved?'製程已確認。':'製程尚未確認。'):/刀具|版本|編程|编程|tool|program|工具|공구/i.test(draft)?'編程 r0'+demo.nc+' · '+['T01','T02',rev?'E01':'E-01'][demo.cutter]+' · 回放完成 '+demo.sim+'/5。':rev?partName(S.part)+' · '+(job()?machines[loc(job())]+' '+status[job().phase]:'產品設計')+'。公模雙肋槽干涉 '+rcStatus().meas+' mm³。':/工時|多久|時間/.test(draft)?'五道工序的預估工時合計 1.68 小時，不含排隊與返工。':/偏差|為什麼|原因/.test(draft)?'目標 8.00 mm，偏差 '+r.diff+' mm。'+(r.done?'複測合格。':'審查返工後才能進入複測。'):/電極|零件|BOM/i.test(draft)?kit.join('、'):'P-02 位於 '+r.station+'，F-03 深度 '+r.meas+' mm。下一步：'+r.next+'。'
  order14().messages.push([draft,reply])
  draft='';render();$('.messages').scrollTop=1e6
 }

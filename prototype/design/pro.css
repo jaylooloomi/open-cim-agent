@@ -348,3 +348,39 @@ body dialog:has(.demoPanel){width:min(760px,94vw)}
 .pro .quickQuestions button{padding:5px 10px;font-size:14px;border:1px solid #416789;background:#173453}
 .pro .quickQuestions button:hover{background:#135faf}
 body:has(.pro) output{pointer-events:none;bottom:54px}
+
+.languagePicker{background:#162b44;color:#f0f7ff;border:1px solid #46617d;border-radius:6px;font:14px system-ui;padding:5px;min-width:96px;flex:none;cursor:pointer}
+.pro footer{flex:none;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:1130px){.pro footer{justify-content:flex-start;gap:1px}.pro footer button{padding-inline:6px}.pro footer button:nth-child(4){margin-right:0}}
+@media(max-width:640px){.intro header{flex-wrap:wrap;height:auto}.intro header em{display:none}.intro .sample p{overflow-wrap:anywhere}}
+html:is(:lang(en),:lang(ja),:lang(ko)) .sheet14{font-size:16px;line-height:1.23}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .mbrand{font-size:21px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .mhead button:not(.mbrand){padding-inline:8px;font-size:16px;gap:7px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .mhead .flag{font-size:14px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .tr>div{padding-left:18px;gap:9px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .boardTop .flex{padding-right:0;gap:12px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .chip{padding:7px 12px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .boardTop .hold{width:710px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .boardTop .hold strong{font-size:20px;white-space:nowrap}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .block14 button{font-size:15px;padding:9px;gap:6px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .flowrow strong{font-size:18px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .flowrow small{line-height:1.16;white-space:normal}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .flowrow button{font-size:14px;padding:8px;gap:4px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .flowrow>div:nth-child(3){width:25%;padding-right:10px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .flowrow>div:nth-child(5){width:18%}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .rail button{padding:14px;gap:10px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .cellProject button{font-size:13px;padding-inline:6px;gap:4px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .cellProject strong{font-size:15px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .p3 td{font-size:14px;padding:3px 6px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .station14 button{font-size:17px;padding:0 10px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .chain14 button{font-size:16px;gap:8px;padding-inline:8px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .trial14 button{font-size:15px;gap:6px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .tabs14 button{padding-inline:8px;font-size:15px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .timeline14 button{font-size:18px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .world .anchor3{font-size:14px;padding-inline:6px}
+html:is(:lang(en),:lang(ja),:lang(ko)) .pro .benchNav button{font-size:16px;padding-inline:9px;gap:7px}
+.pro .quickQuestions button{max-width:100%;white-space:normal}
+.pro .messages article{overflow-wrap:anywhere}
+.flowrow .artbox img{display:block}
+.pro .world .anchor3{background:linear-gradient(#142d45f5,#07121ee8);border:1.5px solid #82d3ff}
+.pro .world .anchor3.picked{border-color:#ffbe3b}
