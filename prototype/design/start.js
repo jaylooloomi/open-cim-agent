@@ -1,5 +1,5 @@
 let landing=true, project=null, library=[], pending=null, reader=null
-function branding(){return icon('hexagon')+'<strong>Open Machining Agent</strong>'}
+function branding(){return icon('hexagon')+'<strong>Open CIM Agent</strong>'}
 const homeBrand=()=>tap('start',branding(),'回到設計起點','brand')
 
 let homeQuery='',homeExpanded=false,homeBusy=false,homeLoad='loading',homeDB=null,relinkId=null
@@ -42,7 +42,7 @@ function homeFeatured(){
 }
 function startPage(){
  playing=false
- return '<div class="screen intro homeAB"><header class="homeHeader">'+icon('box')+'<strong>Open Machining Agent</strong>' +'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div>'+icon('globe')+'</header><div class="homeWrap">'
+ return '<div class="screen intro homeAB"><header class="homeHeader">'+icon('box')+'<strong>Open CIM Agent</strong>' +'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div>'+icon('globe')+'</header><div class="homeWrap">'
  +'<section class="homeHero" aria-labelledby="home-title">'+homeImage('home-hero','homeHeroArt')+'<div class="homeHeroContent"><h1 id="home-title">從產品設計開始</h1><div class="homeActions">'+btn('import','匯入 STEP','upload','homeButton homePrimary')+btn('create','建立設計','pencil','homeButton homeSecondary')+'</div>'
  +'<div class="homeFeatured">'+homeFeatured()+'</div>' +'</div></section><input type="file" hidden id="file" accept=".step,.stp">'
  +'<div class="homePanels"><section class="homePanel" aria-labelledby="recent-heading"><div class="homePanelHeading"><h2 id="recent-heading">'+icon('layers')+'最近設計</h2>'+(library.length>1?'<button class="homeQuiet" type="button" data-a="homeall" aria-expanded="'+homeExpanded+'">'+(homeExpanded?'收合清單':'查看全部')+'</button>':'')+'</div>'
