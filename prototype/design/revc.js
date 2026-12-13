@@ -69,21 +69,26 @@ function rcCell(k){
  <section>${mh('公模量測','crosshair')}${mtable([['特徵','雙肋槽'],['目標','0 mm³'],['干涉',r.meas+' mm³'],['關聯電極','E01']])}</section>
  <section class="station14">${mb('tool:8','公模工站　'+r.station,'scan')}${mb('review','下一步　'+r.next,'clock')}</section>
  ${mb('review','檢驗關卡 · '+(r.done?'通過':'暫停'),'shield-alert',r.done?'green14':'red14')}</div>
- <section class="timeline14">${mh('製程時間軸','gantt-chart')}<div class="flex">${['裝夾','CNC','EDM','量測關卡','下一道工序'].map((s,i)=>mb(['setup','tool:5','tool:2','review','assembly'][i],s,['settings','play','zap','shield-alert','chevrons-right'][i],i===3&&!r.done?'red14':'')).join(' → ')}</div></section></div>
+ <section class="timeline14">${mh('製程時間軸','gantt-chart')}<div class="flex">${['裝夾','CNC','EDM','量測關卡','下一道工序'].map((s,i)=>mb(['setup','operation:0','operation:3','review','assembly'][i],s,['settings','play','zap','shield-alert','chevrons-right'][i],i===3&&!r.done?'red14':'')).join(' → ')}</div></section></div>
  <section class="chain14">${icon('layers')} 製程鏈狀態 ${['CAPP','CAM / NC','加工模擬','APS'].map((s,i)=>mb('tool:'+([2,3,5,6][i]),s,['file-text','code','box','calendar'][i])).join(' → ')}${mb('assembly','組立與試模 ↗','wrench')}</section>`
 }
 const rcRoutes=[['公模成形','CNC'],['電極加工','CNC'],['電極量規','量測'],['雙肋槽放電','EDM'],['干涉檢查','量測']]
 function rcAction(a,n,k){
  const d=order14()
  switch(a){
- case 'node':case 'row':pickPart(n);folders.revTree=false;folders[n>=16?1:0]=false;break
- case 'feature':S.feat=n;break
+ case 'node':case 'row':if(S.part===n){partCard(n);return true}pickPart(n);folders.revTree=false;folders[n>=16?1:0]=false;break
+ case 'feature':{
+  S.feat=n;render()
+  if(!n)mTools(8,k)
+  else mModal(features()[n]+' · 模擬檢查',mtable([['工件','B 公模仁'],['檢查項目',n===1?'凸台輪廓':'分模面平面度'],['方法',n===1?'輪廓掃描':'基準平面比對'],['狀態','待量測']])+mb('feature:0','查看雙肋槽報告'))
+  return true
+ }
  case 'review':case 'notice':mModal('B · 雙肋槽幾何紀錄',rcHistory());return true
  case 'history':mModal(partName(S.part),job()?history():'原始產品 STEP');return true
  case 'advance':checkpoint();advance(jobs()[0]);d.route=jobs()[0].phase===4?3:4;break
  case 'jump':S.stage=[0,1,3,4,6,7][n];S.panes[k]=1;break
  case 'bom':mModal('Rev C · 零件與電極',revList().map(i=>mb('row:'+i,partName(i),'box')).join(''));return true
- case 'clear':S.jobs[0]=seed().jobs[0];S.rcView=fresh();select(0);break
+ case 'clear':toast('已重置 Rev C 模擬資料');term='';quick=0;folders={};S.stage=6;S.jobs[0]=seed().jobs[0];S.rcView=fresh();select(0);break
  default:return false
  }
  render();return true

@@ -2,3 +2,5 @@
 /cad/*.wasm
 /*.png
 /compare.py
+
+/buttons.csv

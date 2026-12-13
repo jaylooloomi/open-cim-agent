@@ -318,7 +318,7 @@ document.addEventListener('click',e=>{
 })
 document.oninput=e=>{if(e.target.matches('.find14')){term=e.target.value;all('.find14').forEach(x=>x.value=term);mFilter();return}if(e.target.matches('.search input')){q=e.target.value;all('.search input').forEach(i=>i.value=q);filterRows()}if(e.target.matches('textarea'))draft=e.target.value}
 document.onkeydown=e=>{if(e.target.matches('textarea')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(draft)}}
-document.onchange=e=>{const el=e.target;if(el.closest("#params"))return
+document.onchange=e=>{const el=e.target;if(!el.matches("#file,#orders,[data-pane],[data-speed]"))return
  if(el.id==='file'){readStep(el.files[0]);return}
  if(el.id==='orders'){$('dialog').close();S.order=+el.value;q=draft='';filter=0;select(0)}
  if(el.hasAttribute('data-pane'))go(+el.dataset.pane,+el.value)

@@ -370,6 +370,12 @@ function mountWorld(el){
   camera.aspect=w/h;camera.lookAt(target);camera.setViewOffset(w,h,a.x,a.y,w,h)
   scene.traverse(o=>{if(o.userData.travel)o.visible=!!a.travel;if(o.isMesh)o.material.wireframe=a.wire})
   for(const g of scene.children)if(g.userData.side)g.visible=camera.position.y*g.userData.side<225
+  for(const cmd of ['pan','wire','travel','open']){
+   const control=el.querySelector('[data-camera="'+cmd+'"]')
+   if(control)control.setAttribute('aria-pressed',String(!!a[cmd==='open'?'closed':cmd]))
+  }
+  canvas.style.cursor=a.pan?'move':'grab'
+  el.querySelector('.hint3').textContent=(a.pan?'拖曳平移':'拖曳旋轉')+' · 滾輪縮放 · 點選零件'
   renderer.render(scene,camera)
   const occupied=[]
   for(const [b,g,offset] of labels){
@@ -385,7 +391,13 @@ function mountWorld(el){
    occupied.push([x,y,b.offsetWidth]);b.style.left=x+'px';b.style.top=y+'px'
   }
  }
- function choose(n){pickPart(n);render()}
+ function choose(n){
+  if(n===picks()){
+   $('dialog').dataset.pane=el.closest('.sheet14').dataset.k
+   return partCard(n)
+  }
+  pickPart(n);render()
+ }
  const ro=new ResizeObserver(()=>{if(el.clientWidth!==lastWidth||el.clientHeight!==lastHeight)draw()});ro.observe(el)
  let movement=0
  canvas.onpointerdown=e=>{movement=0;canvas.setPointerCapture(e.pointerId)}
@@ -410,7 +422,8 @@ function mountWorld(el){
    a.travel=!a.travel
    if(a.travel)mModal('參考行程 · 待原廠核對',mtable([['參考機型','X / Y / Z（mm）'],...stationTravel.map(([m,...dims])=>[m,dims.join(' × ')])])+'<p>藍框以每場景單位 25 mm 顯示測試範圍。機殼、機械手臂及工件為示意比例，不能用來判斷碰撞或可達性。再次按尺規可關閉。</p>')
   }
-  if(cmd==='home')Object.assign(a,initial(),{target:null,travel:false})
+  if(cmd==='home'){Object.assign(a,initial(),{target:null,travel:false});toast('已重設視角 · 100%')}
+  if(cmd==='focus')toast('聚焦 · '+partName(focus))
   if(cmd==='focus'&&groups.has(focus))Object.assign(a,{target:groups.get(focus).position.toArray(),scale:isCell?5:1.55,x:0,y:0})
   if(cmd==='plus'||cmd==='minus')a.scale=Math.max(.45,Math.min(10,a.scale*(cmd==='plus'?1.3:1/1.3)))
   if(cmd==='wire'||cmd==='pan')a[cmd]=!a[cmd]

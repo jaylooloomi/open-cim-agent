@@ -343,3 +343,8 @@ body dialog:has(.demoPanel){width:min(760px,94vw)}
 .pro .p1 .flowrow{cursor:pointer}
 .pro .p1 .flowrow button:hover{background:#0b69cc}
 .pro .tree14 button.disclosure:focus-visible{box-shadow:inset 0 0 0 2px #61b4ff}
+.pro .worldtools button[aria-pressed="true"]{background:#145795;box-shadow:inset 0 -2px #55c6ff;color:white}
+.pro .quickQuestions{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.pro .quickQuestions button{padding:5px 10px;font-size:14px;border:1px solid #416789;background:#173453}
+.pro .quickQuestions button:hover{background:#135faf}
+body:has(.pro) output{pointer-events:none;bottom:54px}

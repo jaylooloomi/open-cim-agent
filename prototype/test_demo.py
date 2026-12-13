@@ -22,6 +22,11 @@ with sync_playwright() as p:
    t.mouse.move(0,0)
    t.wait_for_timeout(220)
    t.screenshot(path=key+str(page)+'.png')
+   if page==0:
+    t.locator('.find14').fill('模')
+    click('mfilter:1')
+    assert t.evaluate('quick===1')
+    click('mfilter:0')
    if page in [0,2]:
     toggles=t.locator('.disclosure').evaluate_all('(els)=>els.map(e=>e.dataset.a)')
     for toggle in toggles:
@@ -35,7 +40,11 @@ with sync_playwright() as p:
    t.locator('[data-a="mstage:'+str(n)+'"] strong').first.click()
    assert '估計工時' in t.locator('dialog').inner_text()
    click('close')
-  click('mai');click('msplit:1')
+  click('mai')
+  t.locator('aside textarea').fill('目前排程')
+  click('msend')
+  assert 'OP 10' in t.locator('.messages').inner_text()
+  click('msplit:1')
   t.screenshot(path=key+'-split.png')
   click('msplit:0');click('mai')
   click('mtool:1');act('material:1');assert '0.19' in t.locator('dialog').inner_text()
