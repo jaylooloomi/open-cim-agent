@@ -16,7 +16,7 @@ M-014 的模具與工廠是可操作的 Three.js 示意幾何，未取得對應 
 
 ## 匯入與建立
 
-STEP / STP（20 MB 內）使用本機 OCCT WebAssembly 轉為展示網格。建立設計可選開口盒殼與矩形板，檢查尺寸、拖曳旋轉、滾輪縮放和匯出二進位 STL。設計檔只在分頁開啟期間暫存。未自動拆模、建立工單或套用 M-014 量測值。
+STEP / STP（20 MB 內）使用本機 OCCT WebAssembly 轉為展示網格。建立設計可選開口盒殼與矩形板，檢查尺寸、拖曳旋轉、滾輪縮放和匯出二進位 STL。首頁將匯入的 STEP 原檔與自行建立的設計參數儲存在目前瀏覽器的 IndexedDB；關閉分頁後可從「最近設計」續開，並保留最新編輯版本。若本機儲存被拒絕，頁面會顯示儲存失敗，當前設計僅在本次分頁可用。兩個內建案例不屬於歷史紀錄。清除網站資料可能移除歷史，不支援跨裝置同步。未自動拆模、建立工單或套用 M-014 量測值。
 
 ## Rev C 模型實驗
 
@@ -69,3 +69,7 @@ python test_demo.py 會在兩個案例檢查四分頁、分組收合、流程節
 機械手臂採 [ROS-Industrial KR 120 R2500 pro](https://github.com/ros-industrial/kuka_experimental/tree/8d9292b04a22628b1b78d989e2ddd3abb913bf92/kuka_kr120_support) 的七件視覺網格與關節原點。姿態固定，夾爪為示意。授權見 design/NOTICE.txt。M-014 的模仁由 CadQuery 建模。建置已包含預產生的 design/meshes.json，如需重新生成，安裝 CadQuery、trimesh、pycollada 後執行 `python design/geometry.py /path/to/kuka_experimental`。
 
 產線尺規顯示參考 XYZ 行程（mm），場景單位為 25 mm。Makino F5 900 × 500 × 450、Sodick AG40L 400 × 300 × 270、ALN400G 400 × 300 × 250、Mitutoyo CRYSTA-Apex S574 500 × 700 × 400 均為待核對的展示參數。機殼、治具與托盤有簡化，產線工件為放大顯示。無法用來規劃實機安裝或驗證可達性。
+
+### 首頁驗收
+
+建置後執行 `python test_home.py`（需 Playwright Chromium；也可設定 `CHROMIUM=/path/to/chromium`）。涵蓋空清單、資料持久化、編輯版本、原檔校驗、歷史搜尋、五種語言、四種視窗寬度及兩個示範入口。設定 `OMA_SCREENSHOTS` 可輸出示範資料截圖。
