@@ -1,20 +1,23 @@
 name: Prototype Pages
 on:
   push:
-    branches: [main, gh-pages]
-    paths: ['prototype/**', 'rev-c/**', '.github/workflows/pages.yml', 'index.html']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: prototype-pages
+  cancel-in-progress: false
+
 jobs:
-  check:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
-          ref: main
           persist-credentials: false
       - name: Build offline prototype
         working-directory: prototype
@@ -22,30 +25,53 @@ jobs:
           python3 build.py
           mkdir ../public
           cp index.html *-LICENSE cad/license*.txt design/NOTICE.txt ../public/
+          echo "$GITHUB_SHA" > ../public/version.txt
       - uses: actions/upload-artifact@v4
         with:
           name: prototype
           path: public
-      - uses: actions/checkout@v4
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v5
         with:
           ref: gh-pages
-          path: published
-          persist-credentials: false
-      - name: Verify live GitHub Pages HTML against publishing branch
+          path: site
+      - uses: actions/download-artifact@v5
+        with:
+          name: prototype
+          path: site
+      - name: Publish current main build
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          for attempt in {1..12}; do
-            if curl -fsSL --max-time 30 "https://jaylooloomi.github.io/open-machining-agent/?verify=$GITHUB_RUN_ID-$attempt" -o live.html && cmp published/index.html live.html; then
-              sha256sum live.html
-              python3 - <<'PYTHON'
-          from pathlib import Path
-          import json
-          def unpack(path):
-              prefix, data = Path(path).read_text().split("const assets=", 1)
-              images, end = json.JSONDecoder().raw_decode(data)
-              return prefix, images, data[end:]
-          if unpack("public/index.html") != unpack("live.html"):
-              print("::warning::New build awaits publication on gh-pages")
-          PYTHON
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]; then
+            echo "Superseded by a newer main commit"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html version.txt *-LICENSE license*.txt NOTICE.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          # GITHUB_TOKEN pushes alone do not start a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          url="https://jaylooloomi.github.io/open-machining-agent"
+          for attempt in {1..24}; do
+            if curl -fsSL --max-time 20 "$url/version.txt?v=$GITHUB_SHA-$attempt" -o ../version &&
+               cmp version.txt ../version &&
+               curl -fsSL --max-time 60 "$url/?v=$GITHUB_SHA-$attempt" -o ../live.html &&
+               cmp index.html ../live.html; then
+              echo "Verified $url/ at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 10
