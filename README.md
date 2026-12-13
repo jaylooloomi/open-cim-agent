@@ -1,5 +1,7 @@
 # Open Machining Agent｜開源加工 Agent
 
+[Rev C 模仁幾何回放與重跑方式](rev-c/) · [參數化測件](pilot/)（離線原型，未驗證實機）
+
 [前端設計圖集與逐張圖說](docs/images/README.md)
 
 [Rev C 手機殼產品 STEP（沙盒測件）](cases/phone-case-rev-c/README.md)

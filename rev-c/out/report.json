@@ -1,0 +1,144 @@
+{
+  "opening_mm_to_A_B_overlap_mm3": {
+    "0.1": [
+      0,
+      0
+    ],
+    "0.5": [
+      0,
+      0
+    ],
+    "1": [
+      0,
+      0
+    ],
+    "2": [
+      0,
+      0
+    ],
+    "5": [
+      0,
+      0
+    ],
+    "8": [
+      0,
+      0
+    ],
+    "11": [
+      0,
+      0
+    ]
+  },
+  "release": false,
+  "events": [
+    {
+      "station": "CAD",
+      "task": "Rev C 原始產品",
+      "step": "00.step",
+      "volume": 27330.659,
+      "data": {
+        "sha256": "e73540059031543b53489104b05a909e79dd8c66df2244c2a6413df4e2a45bb3"
+      }
+    },
+    {
+      "station": "庫房",
+      "task": "A 母模毛坯",
+      "step": "01.step",
+      "volume": 720000.0,
+      "data": {
+        "size_mm": [
+          120,
+          200,
+          30
+        ]
+      }
+    },
+    {
+      "station": "CNC",
+      "task": "A 母模 · 理想去料",
+      "step": "02.step",
+      "volume": 605625.796,
+      "data": {
+        "draft_deg": 2
+      }
+    },
+    {
+      "station": "CNC",
+      "task": "B 公模與鏡頭孔封膠凸台",
+      "step": "03.step",
+      "volume": 567119.262,
+      "data": {}
+    },
+    {
+      "station": "CNC",
+      "task": "E01 雙肋槽電極 · 零間隙",
+      "step": "04.step",
+      "volume": 14475.717,
+      "data": {}
+    },
+    {
+      "station": "量規",
+      "task": "E01 凸出量",
+      "step": "05.step",
+      "volume": 14475.717,
+      "data": {
+        "depth_mm": 0.55
+      }
+    },
+    {
+      "station": "EDM",
+      "task": "B 肋槽初加工",
+      "step": "06.step",
+      "volume": 567064.464,
+      "data": {
+        "offset_mm": 0.15
+      }
+    },
+    {
+      "station": "量規",
+      "task": "B 產品干涉檢查",
+      "step": "07.step",
+      "volume": 567064.464,
+      "data": {
+        "overlap_mm3": 20.919399731340928
+      }
+    },
+    {
+      "station": "EDM",
+      "task": "B 肋槽返工",
+      "step": "08.step",
+      "volume": 567043.545,
+      "data": {
+        "offset_mm": 0
+      }
+    },
+    {
+      "station": "量規",
+      "task": "B 返工複測",
+      "step": "09.step",
+      "volume": 567043.545,
+      "data": {
+        "overlap_mm3": 0
+      }
+    },
+    {
+      "station": "組模",
+      "task": "閉合檢查",
+      "step": "10.step",
+      "volume": 1172669.341,
+      "data": {
+        "overlap_mm3": 0
+      }
+    },
+    {
+      "station": "試模",
+      "task": "零收縮反推",
+      "step": "11.step",
+      "volume": 27330.659,
+      "data": {
+        "missing_mm3": 0,
+        "extra_mm3": 0
+      }
+    }
+  ]
+}

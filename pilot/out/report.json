@@ -1,0 +1,141 @@
+{
+  "release": false,
+  "events": [
+    {
+      "station": "CAD",
+      "task": "手機殼設計與 DFM",
+      "step": "00.step",
+      "volume": 31868.595,
+      "data": {
+        "revision": "P01",
+        "length": 154,
+        "width": 78,
+        "height": 11,
+        "wall": 2,
+        "radius": 10,
+        "badge": [
+          18,
+          8,
+          0.6
+        ],
+        "allowance": 0.15,
+        "tolerance": 0.05,
+        "draft": "零拔模，僅供幾何測試"
+      }
+    },
+    {
+      "station": "庫房",
+      "task": "一模一穴 · 母模備料",
+      "step": "01.step",
+      "volume": 709652.0,
+      "data": {
+        "BOM": [
+          "A 母模",
+          "B 公模",
+          "E01 字牌電極"
+        ],
+        "F5待核對行程": [
+          900,
+          500,
+          450
+        ]
+      }
+    },
+    {
+      "station": "CNC",
+      "task": "A 母模主腔去料",
+      "step": "02.step",
+      "volume": 578464.248,
+      "data": {}
+    },
+    {
+      "station": "CNC",
+      "task": "E01 電極成形",
+      "step": "03.step",
+      "volume": 3600.0,
+      "data": {}
+    },
+    {
+      "station": "CMM",
+      "task": "E01 外形檢查",
+      "step": "04.step",
+      "volume": 3600.0,
+      "data": {
+        "error_mm": 2.0000000056086265e-07
+      }
+    },
+    {
+      "station": "EDM",
+      "task": "A 字牌凹穴 · 零間隙近似",
+      "step": "05.step",
+      "volume": 578377.848,
+      "data": {
+        "depth": 0.6
+      }
+    },
+    {
+      "station": "CMM",
+      "task": "A 字牌平均深度檢查",
+      "step": "06.step",
+      "volume": 578377.848,
+      "data": {
+        "depth_mm": 0.6
+      }
+    },
+    {
+      "station": "CNC",
+      "task": "B 公模 · 保留餘量",
+      "step": "07.step",
+      "volume": 558902.317,
+      "data": {}
+    },
+    {
+      "station": "CMM",
+      "task": "B 底面檢查",
+      "step": "08.step",
+      "volume": 558902.317,
+      "data": {
+        "excess_mm": 0.15241,
+        "tolerance": 0.05,
+        "action": "返工"
+      }
+    },
+    {
+      "station": "CNC",
+      "task": "B 修除底面餘量",
+      "step": "09.step",
+      "volume": 557245.557,
+      "data": {}
+    },
+    {
+      "station": "CMM",
+      "task": "B 返工複測",
+      "step": "10.step",
+      "volume": 557245.557,
+      "data": {
+        "excess_mm": 0.00241,
+        "tolerance": 0.05,
+        "action": "檢查結果"
+      }
+    },
+    {
+      "station": "組模",
+      "task": "兩模仁閉合 · 檢查實體交集",
+      "step": "11.step",
+      "volume": 1135623.405,
+      "data": {
+        "overlap_mm3": 0
+      }
+    },
+    {
+      "station": "試模",
+      "task": "閉模空間反推成品 · 零收縮",
+      "step": "12.step",
+      "volume": 31868.595,
+      "data": {
+        "missing_mm3": 0,
+        "extra_mm3": 0
+      }
+    }
+  ]
+}
