@@ -11,27 +11,40 @@ function homeDate(t){return new Date(t).toLocaleString(homeLocale(),{month:'nume
 const homeVersion=d=>'v'+String(d.revision).padStart(2,'0')
 const homeImage=(name,css)=>'<img class="'+css+'" src="'+assets[name]+'" alt="" draggable="false">'
 const homeThumb=d=>d.thumbnail&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(d.thumbnail)?'<img class="homeThumb" src="'+d.thumbnail+'" alt="">':'<div class="homeThumb homeThumbEmpty">'+icon('box')+'</div>'
-const homeAction=d=>d.status==='missing'?['homerelink','重新選檔','upload']:d.status==='error'?['homeretry','重試儲存','hard-drive']:['resume',d.status==='draft'?'繼續編輯':'繼續','chevrons-right']
+const homeAction=d=>d.status==='missing'?['homerelink','重新選檔','upload']:d.status==='error'?['homeretry','重試儲存','hard-drive']:['resume',d.status==='draft'?'繼續編輯':'開啟','chevrons-right']
 function homeEntry(d,hero=false){
  const [action,label,glyph]=homeAction(d), index=library.indexOf(d)
- return '<article class="homeEntry '+(hero?'homeContinue':'')+'">'+homeThumb(d)+'<div class="homeEntryCopy">'+(hero?'<strong>繼續上次設計</strong>':'')+'<div class="homeEntryName" translate="no">'+esc(d.name)+(hero?' · '+homeVersion(d):'')+'</div>'+(hero?'':'<small translate="no">'+homeVersion(d)+' · '+homeDate(d.updatedAt)+'</small>')+'</div><div class="homeEntryStatus '+d.status+'">'+(d.status==='saved'?icon('laptop'):'')+homeStatus[d.status]+'</div>'+btn(action+':'+index,label,glyph,'homeButton '+(hero?'homePrimary':'homeSecondary'))+'</article>'
+ const statusIcon={saved:'laptop',draft:'file-pen',missing:'file-question',error:'alert-triangle'}[d.status]
+ const date='<time datetime="'+new Date(d.updatedAt).toISOString()+'">'+homeDate(d.updatedAt)+'</time>'
+ const caption=hero?'<strong>繼續上次設計</strong>':''
+ const title=esc(d.name)+(hero?' · '+homeVersion(d):'')
+ const meta=hero?'最後編輯 '+date:homeVersion(d)+' · '+date
+ const status=icon(statusIcon)+(d.reason||homeStatus[d.status])
+ return '<article class="homeEntry '+(hero?'homeContinue':'')+'">'+homeThumb(d)+
+  '<div class="homeEntryCopy">'+caption+'<div class="homeEntryName" translate="no">'+title+'</div><small>'+meta+'</small></div>'+
+  '<div class="homeEntryStatus '+d.status+'">'+status+'</div>'+
+  btn(action+':'+index,label,glyph,'homeButton '+(hero?'homePrimary':'homeSecondary'))+'</article>'
 }
+const homeSearching=()=>homeExpanded&&!!homeQuery.trim()
 const homeLatest=()=>library.find(d=>d.status==='saved'||d.status==='draft')
 function homeList(){
  const recent=homeLatest(), query=homeQuery.toLocaleLowerCase().trim()
- const filtered=library.filter(d=>query?(d.name+' '+(d.originalName||'')).toLocaleLowerCase().includes(query):d!==recent)
+ const filtered=library.filter(d=>homeSearching()?(d.name+' '+(d.originalName||'')).toLocaleLowerCase().includes(query):d!==recent)
  let hint=homeLoad==='loading'?'讀取本機紀錄…':homeLoad==='error'?'無法讀取本機紀錄。':query?'沒有符合搜尋的設計。':recent?'沒有其他最近設計。':'還沒有設計，匯入或建立第一個'
  return filtered.length?(query||homeExpanded?filtered:filtered.slice(0,3)).map(d=>homeEntry(d)).join(''):'<p class="homeEmpty">'+hint+'</p>'
 }
 function homeDemo(action,asset,title){
- return '<button type="button" class="homeDemo" data-a="'+action+'" aria-label="開啟工作台：'+title+'">'+homeImage(asset,'homeDemoArt')+'<strong>'+title+'</strong></button>'
+ return '<button type="button" class="homeDemo" data-a="'+action+'" aria-label="開啟工作台：'+title+'">'+homeImage(asset,'homeDemoArt')+'<strong>'+title+'</strong><span>'+icon('arrow-up-right')+'開啟工作台</span></button>'
+}
+function homeFeatured(){
+ const latest=homeLatest()
+ return latest&&!homeSearching()?homeEntry(latest,true):'<p class="homeLocal">'+icon('laptop')+' 設計檔僅在本機處理</p>'
 }
 function startPage(){
  playing=false
- const latest=homeLatest()
- return '<div class="screen intro homeAB"><header class="homeHeader">'+branding()+'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div></header><div class="homeWrap">'
+ return '<div class="screen intro homeAB"><header class="homeHeader">'+icon('box')+'<strong>Open Machining Agent</strong>' +'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div>'+icon('globe')+'</header><div class="homeWrap">'
  +'<section class="homeHero" aria-labelledby="home-title">'+homeImage('home-hero','homeHeroArt')+'<div class="homeHeroContent"><h1 id="home-title">從產品設計開始</h1><div class="homeActions">'+btn('import','匯入 STEP','upload','homeButton homePrimary')+btn('create','建立設計','pencil','homeButton homeSecondary')+'</div>'
- +(latest?homeEntry(latest,true):'<p class="homeLocal">'+icon('laptop')+' 設計檔僅在本機處理</p>')+'</div></section><input type="file" hidden id="file" accept=".step,.stp">'
+ +'<div class="homeFeatured">'+homeFeatured()+'</div>' +'</div></section><input type="file" hidden id="file" accept=".step,.stp">'
  +'<div class="homePanels"><section class="homePanel" aria-labelledby="recent-heading"><div class="homePanelHeading"><h2 id="recent-heading">'+icon('layers')+'最近設計</h2>'+(library.length>1?'<button class="homeQuiet" type="button" data-a="homeall" aria-expanded="'+homeExpanded+'">'+(homeExpanded?'收合清單':'查看全部')+'</button>':'')+'</div>'
  +(homeExpanded?'<label class="homeSearch">'+icon('search')+'<input type="search" id="homeSearch" aria-label="搜尋名稱或檔名" placeholder="搜尋名稱或檔名" value="'+esc(homeQuery)+'"></label>':'')+'<div id="homeList" class="homeList">'+homeList()+'</div></section>'
  +'<section class="homePanel" aria-labelledby="demo-heading"><div class="homePanelHeading"><h2 id="demo-heading">'+icon('box')+'內建範例</h2></div><div class="homeDemos">'+homeDemo('mopen','home-m014','M-014 感測器外殼模具')+homeDemo('mrev','home-revc','Rev C 手機殼模具')+'</div></section></div>'
@@ -59,7 +72,12 @@ async function homeRead(store,method,key){
 function homeInsert(record){library=[record,...library.filter(d=>d.id!==record.id)].sort((a,b)=>b.updatedAt-a.updatedAt)}
 async function homeInit(){
  try{
- const records=await homeRead('designs','getAll')
+ // Reconcile on every load, including when a different tab removed a model.
+ const [records,keys]=await Promise.all([homeRead('designs','getAll'),homeRead('models','getAllKeys')])
+ const present=new Set(keys)
+ for(const record of records){
+  if(record.originalName&&!present.has(record.id))record.status='missing'
+ }
  library=[...library,...records.filter(d=>!library.some(x=>x.id===d.id))].sort((a,b)=>b.updatedAt-a.updatedAt)
  homeLoad='ready'
  }catch{homeLoad='error'}
@@ -67,18 +85,25 @@ async function homeInit(){
 }
 async function homeWrite(d){
  const {id,name,dims,params,originalName,updatedAt,revision,thumbnail,digest}=d
- const record={id,name,dims,originalName,updatedAt,revision,thumbnail,digest,status:params?'draft':'saved'}
+ const record={id,name,dims,originalName,updatedAt,revision,thumbnail,digest,sourceType:params?'parametric':'step',unit:'mm',status:params?'draft':'saved'}
  try{
  const db=await homeDb()
  await new Promise((resolve,reject)=>{
  const txn=db.transaction(['designs','models'],'readwrite')
+ try{
  txn.objectStore('designs').put(record)
  txn.objectStore('models').put({id,params,source:d.source??null})
- txn.oncomplete=resolve;txn.onabort=txn.onerror=()=>reject(txn.error||new Error('Storage transaction failed'))
+ }catch(error){txn.abort();reject(error);return}
+ txn.oncomplete=resolve
+ txn.onerror=e=>reject(e.target.error||txn.error)
+ txn.onabort=()=>reject(txn.error)
  })
  d.status=record.status;homeLoad='ready';homeInsert(record)
- }catch{
- d.status='error';homeInsert({...record,status:'error',session:d});toast('儲存失敗，設計仍保留在本次分頁')
+ }catch(error){
+ d.reason=error?.name==='QuotaExceededError'?'本機空間不足':error?.name==='SecurityError'?'瀏覽器拒絕儲存':'本機資料庫寫入失敗'
+ d.status='error'
+ homeInsert({...record,status:'error',reason:d.reason,session:d})
+ toast(d.reason+' · 設計仍保留在本次分頁')
  }
  if(project===d&&!landing&&!$('dialog').open)render()
  else notifyHome()
@@ -134,14 +159,25 @@ function homeRelink(i){
  relinkId=d.id
  $('#file').value='';$('#file').click()
 }
-function homeRetry(i){const d=library[i]?.session;if(d)homeWrite(d)}
+function retryDesign(d){
+ if(d?.status!=='error')return
+ d.status='pending'
+ if(project===d)render()
+ homeWrite(d)
+}
+function homeRetry(i){retryDesign(library[i]?.session)}
 function homeAll(){homeExpanded=!homeExpanded;if(!homeExpanded)homeQuery='';render();(homeExpanded?$('#homeSearch'):$('[data-a="homeall"]'))?.focus()}
 function homeRoute(i){
  modal('<h3>'+homeNav[i]+'</h3><p>請先開啟設計或內建範例。</p>'+btn('mopen','開啟 M-014 工作台','arrow-up-right')+btn('mrev','開啟 Rev C 工作台','arrow-up-right'))
 }
 document.addEventListener('input',e=>{
  if(e.target.id==='homeSearch'){
+ const wasSearching=homeSearching()
  homeQuery=e.target.value
+ if(wasSearching!==homeSearching()){
+  const featured=$('.homeFeatured')
+  featured.innerHTML=homeFeatured();localize(featured)
+ }
  const section=$('#homeList');section.innerHTML=homeList();localize(section);lucide.createIcons()
  }
 })
@@ -181,7 +217,7 @@ function openPart(name,mesh,params=null,{source=null,originalName=null,digest=nu
  if(!Number.isFinite(size.length())||!size.length())throw Error('無有效尺寸')
  const dims=size.toArray().map(n=>+n.toFixed(3)).join(' × ')+' mm'
  const id=prior?.id||globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
- const next={id,name,mesh,dims,params,source,originalName,digest,chat:[],stage:0,revision:(prior?.revision||0)+1,updatedAt:Date.now(),thumbnail:homeThumbnail(mesh),status:'pending'}
+ const next={id,name,mesh,dims,params,source,originalName,digest,chat:[],stage:0,revision:prior&&source?prior.revision:(prior?.revision||0)+1,updatedAt:prior&&source?prior.updatedAt:Date.now(),thumbnail:homeThumbnail(mesh),status:'pending'}
  if($('dialog').open)$('dialog').close()
  enter(next)
  homeWrite(next)
@@ -241,7 +277,7 @@ function personalView(p,k){
 function projectPage(){
  const d=project,p=S.panes[0],nav=modes.map((s,i)=>tap('goto:0:'+i,icon(icons[i])+s,s,i===p?'active':'')).join('')
  return `<div class="screen personal"><header>${homeBrand()}<b></b><nav>${nav}</nav><b></b>${btn('split:0','','square','','單窗')}${btn('split:1','','columns-2','','左右分割')}${btn('split:2','','rows-2','','上下分割')}${btn('ai','','sparkles','','AI')}</header>
- <div class="shell"><main>${line('<strong>'+esc(d.name)+'</strong><b></b>'+tag(d.status==='pending'?'正在儲存…':d.status==='error'?'儲存失敗 · 本頁暫存':d.status==='draft'?'已儲存草稿':'已儲存在本機')+btn('start','設計起點','folder-open'),null,'ctx')}
+ <div class="shell"><main>${line('<strong>'+esc(d.name)+'</strong><b></b>'+tag(d.status==='pending'?'正在儲存…':d.status==='error'?d.reason+' · 本頁暫存':d.status==='draft'?'已儲存草稿':'已儲存在本機')+(d.status==='error'?btn('retrydesign','重試儲存','hard-drive'):'')+btn('start','設計起點','folder-open'),null,'ctx')}
  <div class="custom s${S.split}">${S.panes.slice(0,S.split?2:1).map((v,k)=>'<div class="custompane">'+(S.split?'<select data-pane="'+k+'">'+opts(modes,v)+'</select>':'')+'<div class="grid">'+personalView(v,k)+'</div></div>').join('<div id="divider"></div>')}</div></main>
  ${S.ai?'<aside><div id="grip"></div>'+line(icon('sparkles')+'<strong>AI Agent</strong><b></b>'+tap('ai',icon('panel-right-close')),null,'ah')+'<div class="messages"><article>已載入設計。<p>包絡尺寸 '+d.dims+'</p><p>請先核對模型方向與尺寸，再進入拆模評估。</p></article>'+d.chat.map(s=>'<article>'+esc(s)+'<p>產品設計已建立，尺寸 '+d.dims+'。尚未進行拆模分析。</p></article>').join('')+'</div><form class="ask"><textarea placeholder="查詢產品尺寸…">'+esc(draft)+'</textarea>'+tap('send',icon('arrow-up'))+'</form></aside>':''}</div></div>`
 }

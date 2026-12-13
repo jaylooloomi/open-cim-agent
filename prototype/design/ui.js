@@ -79,6 +79,7 @@ function designModal(a,n){
  case 'import':relinkId=null;$('#file').value='';$('#file').click();return true
  case 'resume':homeResume(n);return true
  case 'homerelink':homeRelink(n);return true
+ case 'retrydesign':retryDesign(project);return true
  case 'homeretry':homeRetry(n);return true
  case 'homeall':homeAll();return true
  case 'homeroute':homeRoute(n);return true
