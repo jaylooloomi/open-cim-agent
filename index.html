@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Open Machining Agent · 模具工廠</title><style id="workspace">*{box-sizing:border-box}
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Open CIM Agent · 模具工廠</title><style id="workspace">*{box-sizing:border-box}
 :root{--paper:white;--ink:#14293b;--muted:#617388;--line:#dce4ea;--bg:#f1f5f8;--sel:#ddf5ef;--teal:#00796e;--alert:#ae5600;--amber:#ffefd9}
 .dark{--paper:#152334;--ink:#eff6ff;--muted:#a6bad0;--line:#2b3e54;--bg:#0c1624;--sel:#174641;--teal:#61e4cc;--alert:#ffc56d;--amber:#50341d;color-scheme:dark}
 body{margin:0;font:14px/1.5 Inter,Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
@@ -3087,7 +3087,7 @@ function mClick(action,n,k){
 }
 
 let landing=true, project=null, library=[], pending=null, reader=null
-function branding(){return icon('hexagon')+'<strong>Open Machining Agent</strong>'}
+function branding(){return icon('hexagon')+'<strong>Open CIM Agent</strong>'}
 const homeBrand=()=>tap('start',branding(),'回到設計起點','brand')
 
 let homeQuery='',homeExpanded=false,homeBusy=false,homeLoad='loading',homeDB=null,relinkId=null
@@ -3130,7 +3130,7 @@ function homeFeatured(){
 }
 function startPage(){
  playing=false
- return '<div class="screen intro homeAB"><header class="homeHeader">'+icon('box')+'<strong>Open Machining Agent</strong>' +'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div>'+icon('globe')+'</header><div class="homeWrap">'
+ return '<div class="screen intro homeAB"><header class="homeHeader">'+icon('box')+'<strong>Open CIM Agent</strong>' +'<b></b><div class="homeOffline">'+icon('flask-conical')+'離線沙盒</div>'+icon('globe')+'</header><div class="homeWrap">'
  +'<section class="homeHero" aria-labelledby="home-title">'+homeImage('home-hero','homeHeroArt')+'<div class="homeHeroContent"><h1 id="home-title">從產品設計開始</h1><div class="homeActions">'+btn('import','匯入 STEP','upload','homeButton homePrimary')+btn('create','建立設計','pencil','homeButton homeSecondary')+'</div>'
  +'<div class="homeFeatured">'+homeFeatured()+'</div>' +'</div></section><input type="file" hidden id="file" accept=".step,.stp">'
  +'<div class="homePanels"><section class="homePanel" aria-labelledby="recent-heading"><div class="homePanelHeading"><h2 id="recent-heading">'+icon('layers')+'最近設計</h2>'+(library.length>1?'<button class="homeQuiet" type="button" data-a="homeall" aria-expanded="'+homeExpanded+'">'+(homeExpanded?'收合清單':'查看全部')+'</button>':'')+'</div>'
