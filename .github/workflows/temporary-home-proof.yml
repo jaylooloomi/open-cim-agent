@@ -1,0 +1,33 @@
+name: Temporary A+B homepage proof
+on:
+  push:
+    branches: [dot/home-a-plus-b-proof]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.59.0
+          python -m playwright install --with-deps chromium
+      - working-directory: prototype
+        env:
+          OMA_SCREENSHOTS: proof-shots
+        run: |
+          python build.py
+          python test_home.py
+          sed -i "s@executable_path='/usr/bin/chromium',@@" test_demo.py test_scene.py
+          python test_demo.py
+          python test_scene.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-a-plus-b-proof
+          path: prototype/proof-shots/
+          retention-days: 3
