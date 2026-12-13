@@ -1,5 +1,6 @@
 # Open Machining Agent｜開源加工 Agent
 
+[前端原型與建置方式](prototype/README.md) · 含 M-014 四頁操作與 STEP 匯入。
 [Rev C 模仁幾何回放與重跑方式](rev-c/) · [參數化測件](pilot/)（離線原型，未驗證實機）
 
 [前端設計圖集與逐張圖說](docs/images/README.md)
