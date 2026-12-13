@@ -387,3 +387,5 @@ html:is(:lang(en),:lang(ja),:lang(ko)) .pro .benchNav button{font-size:16px;padd
 .intro .sample > button.solid{flex:0 0 224px;justify-content:center;max-width:100%;margin-left:auto}
 .intro .sample > div:nth-child(2){min-width:0}
 @media(max-width:740px){.intro .sample > button.solid{flex-basis:100%}}
+.pro .world div.anchor3:not([hidden]){display:flex;align-items:center;gap:8px;border-radius:9px;padding:7px 13px;box-shadow:0 3px 12px #01081488,inset 0 0 7px #5899da44}
+.pro .world div.anchor3 svg{width:20px;height:20px;color:#fff}

@@ -48,5 +48,20 @@ for upper in (True,False):
         for i in (-1,1):
             for j in (-1,1):
                 m=m.union(tool(i*46,j*33,10,10,10,16,4.8))
+        # Relief at the die opening, radiused pocket lips and locating bores.
+        m=m.cut(tool(0,0,24,119,94,3,15)).cut(tool(0,0,24,131,39,3,7))
+        for i in (-1,1):
+            for j in (-1,1):
+                m=m.cut(cq.Workplane('XY').center(i*46,j*33).circle(3).extrude(25))
+                m=m.cut(tool(i*24,j*45,19,10,10,16,4))
     export('core' if upper else 'cavity',m)
+cap=steel(205,232,18)
+for i in (-1,1):
+    cap=cap.cut(tool(0,i*113,0,101,47,26,6))
+    for j in (-1,1):
+        for x,y,r in [(83,95,9),(68,107,5),(74,62,6),(47,78,4),(86,30,3)]:
+            cap=cap.cut(cq.Workplane('XY').center(i*x,j*y).circle(r).extrude(20,both=True))
+        cap=cap.cut(tool(i*101,j*47,0,22,14,26,3))
+cap=cap.cut(cq.Workplane('XY').circle(15).extrude(20,both=True))
+export('crown',cap)
 (here/'meshes.json').write_text(json.dumps(meshes,separators=(',',':')))

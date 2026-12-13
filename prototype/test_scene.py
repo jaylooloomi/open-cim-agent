@@ -50,7 +50,7 @@ with sync_playwright() as p:
   t.mouse.down();t.mouse.move(x+60,y+18,steps=3);t.mouse.up()
   t.mouse.wheel(0,-100);t.wait_for_timeout(1000);print('camera',t.evaluate('cameras'))
   assert t.evaluate('''before=>{let w=document.querySelector('.world'),a=cameras[w.dataset.key];return a.scale>1 && Math.abs(a.yaw-before)>.05}''',before)
- canvas_click(.445,.705)
+ canvas_click(.265,.675)
  assert t.evaluate('picks()===18')
  print('factory picked',t.evaluate('picks()'))
  orbit()
