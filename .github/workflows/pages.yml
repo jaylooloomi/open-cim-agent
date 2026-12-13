@@ -36,7 +36,16 @@ jobs:
           for attempt in {1..12}; do
             if curl -fsSL --max-time 30 "https://jaylooloomi.github.io/open-machining-agent/?verify=$GITHUB_RUN_ID-$attempt" -o live.html && cmp published/index.html live.html; then
               sha256sum live.html
-              cmp public/index.html live.html || echo "::warning::New build awaits publication on gh-pages"
+              python3 - <<'PYTHON'
+          from pathlib import Path
+          import json
+          def unpack(path):
+              prefix, data = Path(path).read_text().split("const assets=", 1)
+              images, end = json.JSONDecoder().raw_decode(data)
+              return prefix, images, data[end:]
+          if unpack("public/index.html") != unpack("live.html"):
+              print("::warning::New build awaits publication on gh-pages")
+          PYTHON
               exit 0
             fi
             sleep 10
