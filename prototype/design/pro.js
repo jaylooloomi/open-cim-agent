@@ -1,8 +1,8 @@
 // M-014 demonstration. The four views read the same inspection and process records.
 let professional=false
 const fresh=()=>({row:1,feature:2,phase:0,route:4,tab:2,stage:0,review:[],log:[],messages:[]})
-const order14=()=>S.m14??=fresh()
-let quick=0,term='',folders={},lens=1,panX=0,panY=0,tabOpen=false,toolsPage=0
+const order14=()=>rev?(S.rcView??=fresh()):(S.m14??=fresh())
+let quick=0,term='',folders={}
 const mItems=['P-01 公模仁','P-02 母模仁','P-03 母模板','P-04 支撐板','E-01 粗加工電極']
 const mFeats=['F-01 型腔','F-02 凸台 × 4','F-03 凹槽','F-04 倒角']
 const mNav=['設計與 BOM','CAE','CAPP','CAM / NC','刀具庫','加工模擬','APS 排程','3D 產線','CMM 報告']
@@ -62,18 +62,17 @@ function flow14(){
  <div><section>${mh('檢驗關卡','crosshair')}${mtable([['特徵','F-03 凹槽'],['基準','WCS-01'],['目標深度','8.00 mm'],['量測深度',meas+' mm'],['偏差',diff+' mm']])}${mb('review',done?'複測通過':'未通過 · 超出公差',done?'check':'triangle-alert','amber14')}</section>
  <section>${mh('試模異常如何處理？','route')}${mb('trial','開啟試模審查','external-link')}</section></div></div></div></div>`
 }
-function bench14(){
+function bench14(k){
  const d=order14(),{meas,diff,done,next}=result14()
  const tree=(text,level,ic,a,c='')=>'<div style="padding-left:'+level*23+'px">'+mb(a,text,ic,c)+'</div>'
  const branch=(name,n,depth,children)=>tree((folders[name]?'›　':'⌄　')+name,depth,'boxes','branch:'+n)+(folders[name]?'':children)
- const root=branch('M-014 感測器外殼模具',0,0,branch('模具組立',1,1,branch('公模（Core）',2,2,tree('P-01 公模仁',3,'box','node:0'))+branch('母模（Cavity）',3,2,tree('P-02 母模仁',3,'box','node:1','sel14')+mFeats.map((x,i)=>tree(x,4,i===d.feature?'crosshair':'box','feature:'+i,i===d.feature?'focus14':'')).join(''))+tree('P-03 母模板',2,'box','node:2')+tree('P-04 支撐板',2,'box','node:3'))+tree('標準件',1,'folder','kit')+tree('BOM 彙總',1,'list','bom'))
+ const root=branch('M-014 感測器外殼模具',0,0,branch('模具組立',1,1,branch('公模（Core）',2,2,tree('P-01 公模仁',3,'box','node:0'))+branch('母模（Cavity）',3,2,tree('P-02 母模仁',3,'box','node:1',d.row===1?'sel14':'')+mFeats.map((x,i)=>tree(x,4,i===d.feature?'crosshair':'box','feature:'+i,i===d.feature?'focus14':'')).join(''))+tree('P-03 母模板',2,'box','node:2')+tree('P-04 支撐板',2,'box','node:3'))+tree('標準件',1,'folder','kit')+tree('BOM 彙總',1,'list','bom'))
  const inspector=['裝夾與基準','CMM 證據','試模審查']
  return `<div class="mhead">${mbrand()}<div class="worktitle"><i>B /</i> 工程工作台</div><div class="demo14">概念驗證 · 範例資料</div><b></b>${mflag()}${mshort()}</div><div class="benchNav">${mnav(0)}</div>
- <div class="project14">${art('bench',30,127,70,60)}<div><strong>M-014 | 感測器外殼模具</strong><small>零件　P-02 母模仁　　 特徵　${mFeats[d.feature]}</small></div><b></b>${mb('import','匯入 STEP','upload')}${mb('create','建立設計','pencil')}${mb('page:3','產線總覽','factory')}<b></b><div><small>F-03 量測深度</small><strong>${meas} / 8.00 mm</strong></div>${mb('review',next,'circle-alert','amber14')}</div>
+ <div class="project14">${art('bench',30,127,70,60)}<div><strong>M-014 | 感測器外殼模具</strong><small>零件　${mItems[d.row]}　　 特徵　${mFeats[d.feature]}</small></div><b></b>${mb('import','匯入 STEP','upload')}${mb('create','建立設計','pencil')}${mb('page:3','產線總覽','factory')}<b></b><div><small>F-03 量測深度</small><strong>${meas} / 8.00 mm</strong></div>${mb('review',next,'circle-alert','amber14')}</div>
  <div class="benchGrid"><section>${mh('設計與 BOM','',mb('bom','','ellipsis-vertical','','物料清單'))}<div class="tree14">${root}</div></section>
  <section class="benchModel"><div class="tabs14">${['3D 設計','CAE','CAPP','CAM & NC','加工模擬'].map((x,i)=>mb('tool:'+([0,1,2,3,5][i]),x,'',i===0?'sel14':'')).join('')}</div>
- <div class="drawing14">${art('bench',351,244,708,619,'metal')}<div class="cube14" data-a="mhome" title="重設視角"></div>
- <div class="bottom14">${mb('datum','WCS-01 · 跨站共用基準','crosshair')}<b></b>${['house','maximize','move','hand','zoom-in','layers'].map((x,i)=>mb(['home','enlarge','move','move','zoom','layers'][i],'',x,'',['重設','放大檢視','拖移','平移','縮放','圖層'][i])).join('')}</div></div></section>
+ ${livePanel(k,false)}</section>
  <section class="inspector">${mh('工程檢視器','clipboard-list',mb('review',meas+' / 8.00 mm · '+next,'circle-alert','amber14'))}
  <div class="tabs14">${inspector.map((s,i)=>mb('inspect:'+i,s,'',d.tab===i?'sel14':'')).join('')}</div>
  ${mb('datum','WCS-01 · 跨站共用基準','crosshair','datum14')}
@@ -82,17 +81,15 @@ function bench14(){
  <section class="trial14">${mh(inspector[d.tab],'clipboard-list',mb('review',done?'複測通過':'尚未確認 · 暫停','triangle-alert',done?'':'red14'))}
  ${d.tab===2?trial.map((s,i)=>mb('trialstep:'+i,'<i>'+(d.review.includes(i)?'✓':i+1)+'</i><strong>'+s+'</strong><small>'+trialNotes[i]+'</small><b></b>'+icon('chevron-right'))).join(''):d.tab===0?mtable([['治具','F-01'],['托盤','PAL-01 · 400 × 300 mm'],['座標','WCS-01'],['基準塊','D-01']]):mtable([['量測特徵','F-03'],['初測','7.94 mm'],['複測',done?'8.00 mm':'未完成'],['報告',mb('tool:8','檢視報告')]])}</section></section></div>`
 }
-function cell14(){
+function cell14(k){
  const d=order14(),{meas,diff,done,next,station}=result14()
  const hotspots=[[26,3,18,8,'CNC'],[54,3,14,8,'EDM'],[79,14,19,9,'WEDM'],[3,23,19,12,'托盤庫'],[38,51,16,10,'機械手臂'],[82,49,16,8,'CMM'],[5,65,15,12,'托盤'],[14,90,29,8,'WCS-01']]
  return `<div class="mhead">${mbrand()}${mNav.map((s,i)=>mb('tool:'+i,s,'',i===7?'on':'')).join('')}${mshort()}</div>
  <div class="celltitle"><i></i>C / 產線總覽<div class="demo14">概念驗證 · 範例資料</div><b></b>${mflag()}</div>
- <div class="cellGrid"><div class="cellLeft"><section class="cellProject">${art('cell',16,129,106,91)}<div><strong>M-014 | 感測器外殼模具</strong><p>P-02 | 母模仁</p><div class="flex">${mb('import','匯入 STEP','upload','on')}${mb('create','建立設計','pencil')}</div></div></section>
+ <div class="cellGrid"><div class="cellLeft"><section class="cellProject">${art('cell',16,129,106,91)}<div><strong>M-014 | 感測器外殼模具</strong><p>${mItems[d.row]}</p><div class="flex">${mb('import','匯入 STEP','upload','on')}${mb('create','建立設計','pencil')}</div></div></section>
  <section>${mh('BOM（P-02）','layers','6 項')}${mtable([['編號','項目','數量'],...kit.map((s,i)=>[i+1,mb('kititem:'+i,s),1])])}</section>
  <section>${mh('零件與特徵','boxes')}<div data-a="mpage:2">${art('cell',16,512,357,176)}</div>${mh('F-03 | 凹槽','crosshair')}${mtable([['類型','凹槽'],['目標深度','8.00 mm'],['量測深度',meas+' mm'],['基準 / WCS','WCS-01（共用）']])}</section></div>
- <section class="scene14">${art('cell',395,113,879,606)}
- ${hotspots.map(([x,y,w,h,n],i)=>`<button aria-label="${n}" title="${n}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" data-a="mhot:${i}"></button>`).join('')}
- </section>
+ <section class="scene14">${livePanel(k,true)}</section>
  <div class="cellRight"><section>${mh('製程路由　–　F-03 凹槽','route')}
  ${mtable([['順序','工序','機台','時間 (h)'],...route14.map((r,i)=>[(i+1)*10,mb('route:'+i,r[0]),r[1],r[2]])])}</section>
  <section>${mh('量測　–　F-03','crosshair')}<div class="flex">${art('cell',1300,428,143,90)}${mtable([['特徵','F-03 凹槽'],['目標深度','8.00 mm'],['量測深度',meas+' mm'],['偏差',diff+' mm']])}</div></section>
@@ -107,7 +104,7 @@ function mModal(name,html){
 }
 function mTools(i,k){
  const d=order14(),r=result14()
- if(i===0||i===7){S.panes[k]=i===0?2:3;if(!i){lens=1;panX=panY=0}render();return}
+ if(i===0||i===7){S.panes[k]=i===0?2:3;render();return}
  const reports=[
  '',mtable([['分析類型','結構、熱傳、模流'],['材料','待指定'],['求解狀態','尚無結果']]),
  mtable(route14.map((r,i)=>[i*10+10,...r])),
@@ -119,24 +116,20 @@ function mTools(i,k){
  mModal(mNav[i],reports[i])
 }
 function mPage(p,k){
- return `<div class="sheet14 p${p}" data-k="${k}">${[board,flow14,bench14,cell14][p]()}</div>`
+ return `<div class="sheet14 p${p} ${rev?"rev":""}" data-k="${k}">${(rev?[rcBoard,rcFlow,rcBench,rcCell]:[board,flow14,bench14,cell14])[p](k)}</div>`
 }
 function mRender(){
  const d=order14()
  const rail=mpages()+mb('split:0','','square',!S.split?'on':'','單窗')+mb('split:1','','columns-2',S.split===1?'on':'','左右分割')+mb('split:2','','rows-2',S.split===2?'on':'','上下分割')+mb('swap','','arrow-left-right','','交換視窗')+mb('ai','AI','sparkles')+mb('start','','house','','設計起點')
  $('#app').innerHTML=`<div class="pro"><input type="file" hidden id="file" accept=".step,.stp"><div class="proBody"><main class="proSplit s${S.split}">${S.panes.slice(0,S.split?2:1).map((p,k)=>`<div class="mview">${S.split?'<select data-pane="'+k+'">'+opts(modes,p)+'</select>':''}<div class="fit14">${mPage(p,k)}</div></div>`).join('<div id="divider"></div>')}</main>
- ${S.ai?`<aside><div id="grip"></div>${mh('AI Agent','sparkles',mb('ai','','panel-right-close','','收合'))}<div class="messages"><strong>M-014 / P-02 / F-03</strong><p>製造助理 · 離線模擬</p><article>凹槽深度　${result14().meas} mm<br>狀態　${result14().st}<p>${mb('review',result14().next)}</p></article>${d.messages.map(([q,a])=>'<article><strong>'+esc(q)+'</strong><p>'+a+'</p></article>').join('')}</div><form class="ask"><textarea placeholder="查詢進度、量測或工站…">${esc(draft)}</textarea>${mb('send','','arrow-up','','送出')}</form></aside>`:''}</div><footer>${rail}</footer></div>`
+ ${S.ai?`<aside><div id="grip"></div>${mh('AI Agent','sparkles',mb('ai','','panel-right-close','','收合'))}<div class="messages"><strong>${rev?'Rev C · '+partName(S.part):'M-014 · '+mItems[d.row]}</strong><p>製造助理 · 離線模擬</p><article>${rev?'公模干涉 '+rcStatus().meas+' mm³<p>'+rcButton()+'</p>':`凹槽深度　${result14().meas} mm<br>狀態　${result14().st}<p>${mb('review',result14().next)}</p>`}</article>${d.messages.map(([q,a])=>'<article><strong>'+esc(q)+'</strong><p>'+a+'</p></article>').join('')}</div><form class="ask"><textarea placeholder="查詢進度、量測或工站…">${esc(draft)}</textarea>${mb('send','','arrow-up','','送出')}</form></aside>`:''}</div><footer>${rail}</footer></div>`
  mFilter()
  $('footer').children[S.panes[0]].classList.add('current14')
  const obs=new ResizeObserver(()=>mFit())
  all('.fit14').forEach(el=>obs.observe(el));views.push(()=>obs.disconnect())
- mFit();mLens()
+ mFit();all('.world').forEach(mountWorld)
  all('.cellRight table:first-of-type').filter(t=>t.rows.length===6).forEach(t=>t.rows[d.route+1].classList.add('routeActive'))
- all('.drawing14').forEach(el=>{
- el.onwheel=e=>{e.preventDefault();lens=Math.min(3,Math.max(1,lens*Math.exp(-e.deltaY/800)));mLens()}
- el.onpointerdown=e=>{if(!e.target.closest('button'))el.setPointerCapture(e.pointerId)}
- el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)){panX+=e.movementX;panY+=e.movementY;mLens()}}
- })
+
 }
 function mFit(){
  all('.fit14').forEach(el=>{
@@ -144,10 +137,14 @@ function mFit(){
  const scale=Math.min(el.clientWidth/1672,el.clientHeight/941)
  const width=Math.min(2020,Math.max(1672,el.clientWidth/Math.max(.32,scale)))
  const frame=el.firstElementChild
+ const tall=frame.querySelector('.world')&&el.clientHeight*1.6>el.clientWidth
+ const height=tall?Math.max(941,el.clientHeight/Math.max(.32,scale)):941
+ frame.style.height=height+'px'
+ frame.style.setProperty('--extra',(height-941)+'px')
  frame.style.width=width+'px'
  frame.style.transform='scale('+Math.max(.32,scale)+')'
  frame.style.left=Math.max(0,(el.clientWidth-width*Math.max(.32,scale))/2)+'px'
- frame.style.top=Math.max(0,(el.clientHeight-941*Math.max(.32,scale))/2)+'px'
+ frame.style.top=Math.max(0,(el.clientHeight-height*Math.max(.32,scale))/2)+'px'
  })
 }
 function mFilter(){
@@ -155,27 +152,27 @@ function mFilter(){
  all('.sheet14').forEach(s=>{
  s.querySelectorAll('[data-item]').forEach(el=>{
  let i=+el.dataset.item
- el.hidden=(!el.innerText.toLowerCase().includes(term.toLowerCase())&&!el.textContent.toLowerCase().includes(term.toLowerCase()))||(quick===1&&(i!==1||d.phase!==0))||(quick===2&&i!==1)||(quick===3&&i!==3)
+ el.hidden=(!el.innerText.toLowerCase().includes(term.toLowerCase())&&!el.textContent.toLowerCase().includes(term.toLowerCase()))||(rev?(quick===1&&jobs()[i].phase!==3||quick===2&&![3,4,5].includes(jobs()[i].phase)||quick===3&&jobs()[i].phase!==0):(quick===1&&(i!==1||d.phase!==0))||(quick===2&&i!==1)||(quick===3&&i!==3))
  })
  const empty=s.querySelector('#none14');if(empty)empty.hidden=!!s.querySelector('[data-item]:not([hidden])')
  })
 }
-function mLens(){all('.metal').forEach(el=>el.style.transform='translate('+panX+'px,'+panY+'px) scale('+lens+')')}
 function mAsk(){
  if(!draft.trim())return
  const r=result14()
- const reply=/工時|多久|時間/.test(draft)?'五道工序的預估工時合計 1.68 小時，不含排隊與返工。':/偏差|為什麼|原因/.test(draft)?'目標 8.00 mm，偏差 '+r.diff+' mm。'+(r.done?'複測合格。':'審查返工後才能進入複測。'):/電極|零件|BOM/i.test(draft)?kit.join('、'):'P-02 位於 '+r.station+'，F-03 深度 '+r.meas+' mm。下一步：'+r.next+'。'
+ const reply=rev?partName(S.part)+' · '+(job()?machines[loc(job())]+' '+status[job().phase]:'產品設計')+'。公模雙肋槽干涉 '+rcStatus().meas+' mm³。':/工時|多久|時間/.test(draft)?'五道工序的預估工時合計 1.68 小時，不含排隊與返工。':/偏差|為什麼|原因/.test(draft)?'目標 8.00 mm，偏差 '+r.diff+' mm。'+(r.done?'複測合格。':'審查返工後才能進入複測。'):/電極|零件|BOM/i.test(draft)?kit.join('、'):'P-02 位於 '+r.station+'，F-03 深度 '+r.meas+' mm。下一步：'+r.next+'。'
  order14().messages.push([draft,reply])
  draft='';render();$('.messages').scrollTop=1e6
 }
 function mClick(action,n,k){
  const d=order14(),r=result14()
  const page=p=>S.panes[k]=p
+ if(rev&&rcAction(action,n,k))return
  switch(action){
  case 'import':$('#file').value='';$('#file').click();return
  case 'create':newPart();return
- case 'open':professional=true;term='';quick=0;folders={};lens=1;panX=panY=0;landing=false;project=null;S.panes=[2,3];S.split=0;S.ai=false;draft='';break
- case 'start':professional=false;landing=true;draft='';break
+ case 'rev':case 'open':rev=action==='rev';if(rev){S.order=0;select(0);S.stage=6}professional=true;term='';quick=0;folders={};Object.keys(cameras).forEach(key=>delete cameras[key]);landing=false;project=null;S.panes=[2,3];S.split=0;S.ai=false;draft='';break
+ case 'start':rev=false;professional=false;landing=true;draft='';break
  case 'page':page(n);break
  case 'tool':return mTools(n,k)
  case 'split':S.split=n;if(n&&S.panes[0]===S.panes[1])S.panes[1]=S.panes[0]===3?2:3;break
@@ -184,15 +181,15 @@ function mClick(action,n,k){
  case 'menu':return mModal('工作區',mpages()+mb('ai','AI Agent')+mb('start','回到設計起點')+mb('clear','重置 M-014'))
  case 'clear':S.m14=fresh();term='';quick=0;folders={};break
  case 'send':return mAsk()
- case 'help':return mModal('操作說明','<p>下方切換四頁與分割方式。工程模型是可拖曳、縮放的設計示意，按右上角檢視返工。請在設計起點匯入 STEP 以操作實體網格。</p>')
+ case 'help':return mModal('操作說明','<p>下方切換四頁與分割方式。工程模型是示意組立，按右上角檢視返工。可拖曳 3D 模型、捲動縮放、點選工件，按住 Shift 拖曳平移。</p>')
  case 'notice':case 'review':return mModal('P-02　F-03 · '+r.st,mtable([['目標深度','8.00 mm'],['初測','7.94 mm'],['目前偏差',r.diff+' mm'],['工站',r.station]])+d.log.map(s=>'<p>'+s+'</p>').join('')+(r.done?'複測合格，組立仍需確認其他零件。':mb('advance',['核准並派發返工','完成返工，送往 CMM','執行模擬複測'][d.phase],'arrow-right','solid')))
  case 'advance':if(d.phase<3){d.log.push(['已派發返工','加工完成，等待複測','複測 8.00 mm'][d.phase++]);d.route=d.phase===1?1:4}break
  case 'filter':quick=n;break
  case 'fold':folders[n]=!folders[n];break
  case 'row':d.row=n;break
  case 'branch':{const name=['M-014 感測器外殼模具','模具組立','公模（Core）','母模（Cavity）'][n];folders[name]=!folders[name];break}
- case 'node':return mModal(mItems[n],mtable([['版本',['r03','r03','r01','r02'][n]],['工站',['最終檢驗',r.station,'CNC','設計審查'][n]]]))
- case 'feature':d.feature=n;render();if(n!==2)mModal(mFeats[n],'<p>此特徵尚無量測證據。組立圖與工程檢視器標示的是 F-03。</p>');return
+ case 'node':d.row=n;render();return mModal(mItems[n],mtable([['版本',['r03','r03','r01','r02'][n]],['工站',['最終檢驗',r.station,'CNC','設計審查'][n]]]))
+ case 'feature':d.row=1;d.feature=n;render();if(n!==2)mModal(mFeats[n],'<p>此特徵尚無量測證據。組立圖與工程檢視器標示的是 F-03。</p>');return
  case 'stage':d.stage=n;break
  case 'jump':d.stage=[0,1,3,4,6,7][n];page(1);break
  case 'bom':return mModal('BOM',mtable(mItems.map(s=>[s,1])))
@@ -206,14 +203,9 @@ function mClick(action,n,k){
  case 'trial':d.tab=2;page(2);break
  case 'trialstep':return mModal(trial[n],'<p>'+trialNotes[n]+'</p>'+mb('checked:'+n,d.review.includes(n)?'取消已檢視':'標為已檢視'))
  case 'checked':d.review=d.review.includes(n)?d.review.filter(x=>x!==n):d.review.concat(n);break
- case 'home':lens=1;panX=panY=0;break
- case 'zoom':lens=lens>=2.5?1:lens+.5;break
- case 'move':toast('拖曳圖面可平移，滾輪可縮放');return
- case 'enlarge':return mModal('模具組立 · 示意圖',art('bench',351,245,707,615,'large14'))
  case 'layers':return mModal('工程圖層',mb('scan','掃描偏差')+mb('datum','裝夾基準')+mb('drawing','尺寸剖面'))
  case 'scan':return mModal('F-03 初測掃描 · 示意',art('bench',1094,481,556,125,'scanlarge'))
  case 'route':d.route=n;break
- case 'hot':if(n===7){d.tab=0;page(2)}else if([0,1,2,5].includes(n)){d.route=[0,2,3,0,0,4][n]}else return mModal(['','','','旋轉托盤庫','機械手臂','','P-02 托盤'][n],'<p>工件 P-02 · 治具 F-01 · 基準 WCS-01</p>');break
  case 'csv':{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('Part,Feature,Target,Measured,Deviation\nP-02,F-03,8.00,'+r.meas+','+r.diff.replace('−','-'));a.download='M014-CMM.csv';a.click();return}
  }
  render()

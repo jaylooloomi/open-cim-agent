@@ -227,3 +227,45 @@ dialog:has(.large14),dialog:has(.scanlarge){width:min(90vw,900px)}
 @media(max-width:880px){.pro .fit14{overflow:auto}}
 .pro .sheet14 .mhead button:hover,.pro .sheet14 .benchNav button:hover{filter:brightness(1.2)}
 .p0 .mhead button:not(.mbrand):hover,.p1 .mhead button:not(.mbrand):hover{background:#00796f}
+.world{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at center,#2e4458,#0c1621 82%);width:100%;min-height:0;isolation:isolate}
+.world canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+.world canvas:active{cursor:grabbing}
+.world .minihead,.world .hint3{position:absolute;left:15px;top:12px;padding:7px 10px;background:#061324cf;color:#bcd1e8;border:1px solid #405975;border-radius:7px;font-size:15px;z-index:3;pointer-events:none}
+.minihead strong{color:#ffcd60}.minihead svg{margin-right:6px}
+.world .hint3{top:auto;bottom:14px;font-size:13px}
+.pro .world .anchor3{position:absolute;padding:5px 10px;background:#071526ed;color:#d4ecff;border:1px solid #75b3d9;transform:translate(-50%,-125%);border-radius:6px;font-size:14px;white-space:nowrap}
+.pro .world .picked{border:2px solid #ffb842;color:#ffce66;z-index:2}
+.pro .world .anchor3:hover{background:#086fd2}
+.worldtools{position:absolute;right:10px;bottom:10px;display:flex;border:1px solid #455875;border-radius:9px;background:#101928ec;z-index:4}
+.pro .worldtools button{padding:9px}
+.rev .partImage{width:240px;height:160px;position:absolute;right:0;top:0;display:grid;place-items:center}
+.rev .measure14 .partImage{position:static;height:130px}
+.rev .partImage img,.rev .artbox img{height:100%;width:100%;object-fit:contain;min-height:0}
+.rev .partImage>svg{width:75px;height:75px}
+.rev .context14 .partImage{right:80px}
+.rev .cellProject img,.rev .project14 img{width:85px;height:65px;object-fit:contain}
+.rev .cellLeft .partImage{position:static;width:100%;height:175px}
+.rev .rcTree,.rev .bomScroll{overflow-y:auto;scrollbar-width:thin;max-height:calc(100% - 45px)}
+.rev .bomScroll{max-height:450px}
+.rev .rcMetric{margin:12px;background:#172537;border-radius:8px;padding:5px 12px;font-size:17px}
+.rev .rcMetric .flex{color:#ffd172;padding:5px 0}
+.rev .tree14 button{margin-bottom:2px}
+.rev .mh button{font-size:16px}
+.rev .block14 button{padding:7px 10px;font-size:16px}
+.rev .cellLeft .mh button{font-size:14px}
+.rev .cellLeft .artbox{display:none}
+.pro .scene14{display:flex;flex-direction:column}
+.pro .sheet14 .benchModel{display:flex;flex-direction:column}
+.rev .trial14{height:268px}
+.world .anchor3{pointer-events:none}
+.pro .world button.anchor3{pointer-events:auto}
+.world canvas{touch-action:none}
+.pro .benchGrid{height:calc(731px + var(--extra,0px))}
+.pro .cellGrid{height:calc(732px + var(--extra,0px));grid-template-rows:calc(610px + var(--extra,0px)) 100px}
+.pro .cellLeft,.pro .cellRight{align-content:start}
+.pro .cellLeft{grid-template-rows:126px 210px minmax(0,1fr)}
+.pro .world{min-height:100px}
+.world .minihead,.world .hint3{pointer-events:none}
+.world .worldtools{max-width:100%}
+.world .worldtools button:hover{background:#157ceb}
+.pro .mview select{font-size:14px}
