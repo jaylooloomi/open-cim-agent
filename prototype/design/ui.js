@@ -75,9 +75,14 @@ function designModal(a,n){
  case 'start':landing=true;project=null;render();return true
  case 'sample':enter(null);return true
  case 'create':newPart();return true
- case 'edit':newPart(project.params);return true
- case 'import':$('#file').value='';$('#file').click();return true
- case 'resume':enter(library[n]);return true
+ case 'edit':newPart(project.params,project);return true
+ case 'import':relinkId=null;$('#file').value='';$('#file').click();return true
+ case 'resume':homeResume(n);return true
+ case 'homerelink':homeRelink(n);return true
+ case 'retrydesign':retryDesign(project);return true
+ case 'homeretry':homeRetry(n);return true
+ case 'homeall':homeAll();return true
+ case 'homeroute':homeRoute(n);return true
  case 'projectstage':project.stage=n;render();return true
  case 'download':download();return true
  }
