@@ -1,28 +1,20 @@
 name: Prototype Pages
 on:
   push:
-    branches: [main]
-    paths: ['prototype/**', 'rev-c/**', '.github/workflows/pages.yml']
+    branches: [main, gh-pages]
+    paths: ['prototype/**', 'rev-c/**', '.github/workflows/pages.yml', 'index.html']
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - name: Build offline prototype
         working-directory: prototype
@@ -30,8 +22,23 @@ jobs:
           python3 build.py
           mkdir ../public
           cp index.html *-LICENSE cad/license*.txt design/NOTICE.txt ../public/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: prototype
           path: public
-      - uses: actions/deploy-pages@v4
-        id: deploy
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+      - name: Verify live GitHub Pages HTML against publishing branch
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 30 "https://jaylooloomi.github.io/open-machining-agent/?verify=$GITHUB_RUN_ID-$attempt" -o live.html && cmp published/index.html live.html; then
+              sha256sum live.html
+              cmp public/index.html live.html || echo "::warning::New build awaits publication on gh-pages"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
