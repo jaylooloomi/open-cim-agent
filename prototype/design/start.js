@@ -14,8 +14,8 @@ function startPage(){
  <input type="file" hidden id="file" accept=".step,.stp">
  <div class="recent"><h2>專案與範例</h2>${library.map((d,i)=>tap('resume:'+i,icon('box')+'<strong>'+esc(d.name)+'</strong><b></b>'+d.dims+'　'+icon('arrow-right'),'開啟設計','recentitem')).join('')}
  <div class="sample featured">${art('bench',351,244,708,619,'sampleart')}<div>${tag('完整操作範例')}<h2>M-014 感測器外殼模具</h2><p>管制看板、引導流程、工程工作台與 3D 產線</p></div><b></b>${mb('open','開啟工作台','arrow-up-right','solid')}</div>
- <div class="sample"><div class="sampleart">${example}</div><div>${tag('互動範例')}<h2>Rev C 手機殼模具</h2><p>18 件零件與電極　 /　 8 個流程節點　 /　 15 台虛擬設備</p></div><b></b>${mb('rev','開啟 3D 工作台','arrow-up-right','solid')}</div></div>
- <div class="foot">${btn('sample','舊版操作沙盒','history')}${icon('sparkles')} AI Agent　<span>開啟專案後，可在右側查詢設計或製造進度。</span></div></div></div>`
+ <div class="sample"><div class="sampleart">${example}</div><div>${tag('互動範例')}<h2>Rev C 手機殼模具</h2><p>18 件零件與電極　 /　 8 個流程節點　 /　 15 台虛擬設備</p></div><b></b>${mb('rev','開啟工作台','arrow-up-right','solid')}</div></div>
+ <div class="foot">${icon('sparkles')} AI Agent　<span>開啟專案後，可在右側查詢設計或製造進度。</span></div></div></div>`
 }
 function drawing(sketch){
  return `<svg class="art" viewBox="0 0 210 164" fill="none" stroke="currentColor" stroke-width="1.4">

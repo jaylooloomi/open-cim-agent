@@ -63,8 +63,13 @@ jobs:
             git commit -m "Publish $GITHUB_SHA"
             git push origin HEAD:gh-pages
           fi
-          # GITHUB_TOKEN pushes alone do not start a Pages build.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # Some repositories schedule a Pages build on push. Request one only if needed.
+          sleep 8
+          builds="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest=$(gh api "$builds/latest" --jq 'select(.status != "errored") | .commit')
+          if [ "$latest" != "$(git rev-parse HEAD)" ]; then
+            gh api --method POST "$builds"
+          fi
           url="https://jaylooloomi.github.io/open-machining-agent"
           for attempt in {1..24}; do
             if curl -fsSL --max-time 20 "$url/version.txt?v=$GITHUB_SHA-$attempt" -o ../version &&

@@ -384,3 +384,6 @@ html:is(:lang(en),:lang(ja),:lang(ko)) .pro .benchNav button{font-size:16px;padd
 .flowrow .artbox img{display:block}
 .pro .world .anchor3{background:linear-gradient(#142d45f5,#07121ee8);border:1.5px solid #82d3ff}
 .pro .world .anchor3.picked{border-color:#ffbe3b}
+.intro .sample > button.solid{flex:0 0 224px;justify-content:center;max-width:100%;margin-left:auto}
+.intro .sample > div:nth-child(2){min-width:0}
+@media(max-width:740px){.intro .sample > button.solid{flex-basis:100%}}
