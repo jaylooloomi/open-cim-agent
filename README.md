@@ -1,10 +1,10 @@
-# Open Machining Agent | CNC machining and mold manufacturing · CNC 加工與模具製造
+# Open CIM Agent | CNC machining and mold manufacturing · CNC 加工與模具製造
 
 [Live demo · 線上體驗](https://jaylooloomi.github.io/open-cim-agent/) · [English](#english) · [繁體中文](#繁體中文) · [Quick start · 快速開始](#quick-start) · [License · 授權](LICENSE)
 
 ## English
 
-**Open Machining Agent** is an open-source research project exploring how an AI agent could plan CNC machining and manage injection mold manufacturing. Its browser prototype lets you inspect a virtual factory, trace a part from design to inspection, and see how a failed measurement changes the production plan.
+**Open CIM Agent** is an open-source research project for AI-assisted computer-integrated manufacturing (CIM), starting with CNC process planning and injection mold manufacturing. Its browser prototype lets you inspect a virtual factory, trace a part from design to inspection, and see how a failed measurement changes the production plan.
 
 **What runs today?** You can import STEP files, create parametric parts, and explore two interactive 3D examples. The examples use simulated factory data. The assistant uses local rules. The prototype does not control machines or generate production-ready G-code from arbitrary CAD files.
 
@@ -28,7 +28,7 @@ The [report](rev-c/out/report.json) records zero overlap between the product and
 
 ## 繁體中文
 
-**Open Machining Agent** 是研究 AI Agent 如何規劃 CNC 加工與管理射出模具製造的開源專案。你可以在瀏覽器裡追蹤一個零件從設計到檢驗的過程，觀察量測超差如何影響後續組模與返工。
+**Open CIM Agent** 是以 AI Agent 輔助電腦整合製造（CIM）的開源研究專案，從 CNC 製程規劃和射出模具製造開始。你可以在瀏覽器裡追蹤一個零件從設計到檢驗的過程，觀察量測超差如何影響後續組模與返工。
 
 **目前可以做什麼？** 你可以匯入 STEP、建立參數化零件，或操作兩個內建的 3D 虛擬工廠案例。範例使用模擬生產資料，助理採用本機規則。原型沒有連接實體機台，也無法把任意 CAD 檔直接轉成可量產的 G-code。
 
@@ -66,7 +66,7 @@ Imported designs stay in the current browser. Keep your original files because c
 
 ## License · 授權
 
-Original project content is licensed under [GPL-3.0-only](LICENSE). Third-party tools and source data retain their respective licenses. Earlier [MIT-licensed versions](https://github.com/jaylooloomi/open-machining-agent/blob/288f09f15c4273084df106f1cd1d8ac3d206d58b/LICENSE) retain their original terms.
+Original project content is licensed under [GPL-3.0-only](LICENSE). Third-party tools and source data retain their respective licenses. Earlier [MIT-licensed versions](https://github.com/jaylooloomi/open-cim-agent/blob/288f09f15c4273084df106f1cd1d8ac3d206d58b/LICENSE) retain their original terms.
 
 本專案自有內容採 [GNU GPLv3](LICENSE)（GPL-3.0-only）。第三方工具與原始資料仍依各自授權。先前以 MIT 授權公開的版本不受影響。
 
