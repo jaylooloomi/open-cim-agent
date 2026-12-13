@@ -389,3 +389,87 @@ html:is(:lang(en),:lang(ja),:lang(ko)) .pro .benchNav button{font-size:16px;padd
 @media(max-width:740px){.intro .sample > button.solid{flex-basis:100%}}
 .pro .world div.anchor3:not([hidden]){display:flex;align-items:center;gap:8px;border-radius:9px;padding:7px 13px;box-shadow:0 3px 12px #01081488,inset 0 0 7px #5899da44}
 .pro .world div.anchor3 svg{width:20px;height:20px;color:#fff}
+
+
+/* A+B launch screen, isolated from the project, workbench and demo views. */
+.screen.intro.homeAB{--home-ink:#f4f8fe;--home-muted:#b1c1d4;--home-edge:#2d506b;--home-blue:#54c9ff;--home-panel:#0b1d30;color:var(--home-ink);background:radial-gradient(ellipse at 40% 5%,#0d3353 0,transparent 51%),#04101c;overflow-x:hidden;font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+.intro.homeAB .homeHeader{min-height:55px;height:auto;flex-wrap:nowrap;padding:9px clamp(16px,2.05vw,35px);background:#051220;gap:13px;border-bottom:1px solid #27678e;position:relative;z-index:1}
+.homeAB .homeHeader strong{font-size:clamp(14px,1.45vw,24px);font-weight:760;letter-spacing:-.035em;line-height:1.1}
+.homeAB .homeHeader>svg:first-child{color:#cceeff;stroke-width:2.2}
+.homeAB .homeHeader .languagePicker{margin:0;padding:7px 4px;background:#051220;border:0;color:#e9f3ff;max-width:103px}
+.homeAB .homeOffline{border:1px solid #f5c64a;border-radius:10px;color:#ffe185;font-weight:730;background:#3c260344;padding:5px 11px;white-space:nowrap}
+.homeAB .homeOffline svg{margin-right:6px}
+.homeAB .homeWrap{padding:clamp(10px,1.02vw,18px) clamp(10px,1vw,18px) 10px;display:grid;gap:clamp(12px,1vw,18px);max-width:1920px;margin:auto}
+.homeAB .homeHero,.homeAB .homePanel,.homeAB .homeNav{border:1px solid var(--home-edge);border-radius:19px;background:#081c2e;box-shadow:0 8px 34px #0002;min-width:0}
+.homeAB .homeHero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 77% 5%,#122d46,transparent 60%),#051424;border-color:#2388ba;min-height:clamp(248px,19.55vw,359px);display:flex;align-items:center}
+.homeAB .homeHeroArt{position:absolute;z-index:-2;height:100%;width:55%;object-fit:cover;object-position:center top;right:0;top:0;color:transparent}
+.homeAB .homeHero::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#061723 0,#061723 43%,#06172300 58%)}
+.homeAB .homeHeroContent{position:relative;width:55%;padding:clamp(16px,1.45vw,30px) 0 clamp(16px,1.02vw,24px) clamp(21px,3.08vw,60px);min-width:0}
+.homeAB h1{display:flex;align-items:center;gap:clamp(11px,1.1vw,22px);margin:0 0 clamp(16px,1.75vw,31px);font-size:clamp(29px,3.28vw,57px);line-height:1.16;font-weight:850;letter-spacing:.015em;text-shadow:0 5px 15px #0008}
+.homeAB h1::before{content:"";width:clamp(9px,1.15vw,20px);height:.79em;flex:none;background:linear-gradient(180deg,#40e0ff 0%,#075dff 84%);transform:skewX(-24deg);box-shadow:0 0 15px #21a2ff64}
+.homeAB .homeActions{display:flex;gap:clamp(8px,1.25vw,22px);margin-bottom:clamp(12px,1.35vw,24px)}
+.homeAB .homeButton{display:inline-flex;align-items:center;justify-content:center;font-weight:740;line-height:1.08;min-height:44px;padding:9px clamp(12px,1.2vw,22px);font-size:clamp(14px,1.23vw,20px);border-radius:10px;border:1px solid #63b6e8;color:var(--home-ink);background:linear-gradient(#1b3856,#0a1b32);white-space:nowrap;gap:8px;width:auto}
+.homeAB .homeButton.homePrimary{border-color:#23bbff;background:linear-gradient(179deg,#108afa,#064bda);box-shadow:inset 0 0 16px #0ac4fe45,0 4px 12px #0006}
+.homeAB .homeActions .homeButton{min-height:clamp(44px,3.85vw,66px);font-size:clamp(17px,1.68vw,30px);min-width:min(44%,290px)}
+.homeAB .homeActions svg{width:1.22em;height:1.22em}
+.homeAB .homeButton:hover,.homeAB .homeNavItem:hover,.homeAB .homeDemo:hover{border-color:#72d9ff;filter:brightness(1.15)}
+.homeAB :is(button,input,select):focus-visible{outline:2px solid var(--home-blue);outline-offset:3px}
+.homeAB .homeLocal,.homeAB .homeFoot{color:var(--home-muted);font-size:clamp(12px,1vw,16px)}
+.homeAB .homeFoot{margin:0 5px 1px}
+.homeAB .homePanels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1vw,18px)}
+.homeAB .homePanel{background:linear-gradient(135deg,#0c243b,#081725 70%);display:flex;flex-direction:column;padding-bottom:clamp(12px,1.31vw,23px)}
+.homeAB .homePanelHeading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:clamp(10px,.8vw,15px) clamp(12px,1.35vw,24px) 0;border-bottom:1px solid #294b64;margin-bottom:clamp(10px,1.02vw,18px)}
+.homeAB .homePanelHeading h2{font-weight:780;font-size:clamp(19px,1.76vw,30px);line-height:1.2;margin:0;position:relative;padding-bottom:10px;display:flex;align-items:center;gap:.62em}
+.homeAB .homePanelHeading h2::after{content:"";position:absolute;left:1.55em;bottom:-2px;width:4em;background:linear-gradient(90deg,#18c7ff,#0b55e5);height:4px}
+.homeAB .homePanelHeading svg{height:1.13em;width:1.13em}
+.homeAB .homeQuiet{border:0;background:transparent;color:#9cdbff;padding:5px 0 8px;min-height:38px;font-size:clamp(12px,1vw,16px);white-space:nowrap}
+.homeAB .homeSearch{display:flex;align-items:center;gap:8px;padding:0 12px;margin:0 clamp(12px,1.3vw,24px) 10px;border:1px solid #46657e;border-radius:8px;color:var(--home-muted);background:#051825}
+.homeAB .homeSearch input{border:0;background:transparent;color:var(--home-ink);width:100%;min-height:42px;min-width:0}
+.homeAB .homeList{display:grid;gap:clamp(8px,.7vw,12px);margin:0 clamp(12px,1.3vw,24px)}
+.homeAB .homeEmpty{display:grid;place-items:center;min-height:clamp(150px,15vw,260px);text-align:center;border-radius:11px;border:1px dashed #355773;color:var(--home-muted);margin:0;padding:12px}
+.homeAB .homeEntry{display:grid;grid-template-columns:minmax(52px,30%) minmax(0,1fr) auto auto;gap:clamp(8px,.85vw,15px);align-items:center;min-width:0;border:1px solid #365672;border-radius:12px;padding:0 clamp(9px,1vw,18px) 0 0;background:linear-gradient(111deg,#152e46,#0b1b2b 72%);overflow:hidden}
+.homeAB .homeContinue{min-height:63px;max-width:100%;grid-template-columns:minmax(44px,23%) minmax(0,1fr) auto auto;border-color:#447189}
+.homeAB .homeThumb{width:100%;height:clamp(62px,6.2vw,106px);object-fit:contain;border-right:1px solid #4d6984;background:radial-gradient(ellipse,#183754,#0b1b2a 75%)}
+.homeAB .homeContinue .homeThumb{height:clamp(59px,5.1vw,89px)}
+.homeAB .homeThumbEmpty{display:grid;place-items:center;color:#719bbd}
+.homeAB .homeThumbEmpty svg{width:36px;height:36px}
+.homeAB .homeEntryCopy{min-width:0;display:grid;align-content:center;gap:2px}
+.homeAB .homeEntryCopy strong,.homeAB .homeEntryName{font-weight:760;overflow-wrap:anywhere;font-size:clamp(14px,1.36vw,24px);line-height:1.19}
+.homeAB .homeEntryCopy strong+.homeEntryName,.homeAB .homeEntryCopy small{font-weight:600;font-size:clamp(12px,1vw,16px);color:var(--home-muted)}
+.homeAB .homeEntryStatus{color:var(--home-muted);border:1px solid #53677e;border-radius:7px;padding:4px 7px;font-size:clamp(11px,.89vw,15px);white-space:nowrap}
+.homeAB .homeEntryStatus.saved{border:0;padding:0}.homeAB .homeEntryStatus.saved svg{margin-right:5px}
+.homeAB .homeEntryStatus.missing,.homeAB .homeEntryStatus.error{color:#ffd45e;border-color:#cb9a31;background:#50340045}
+.homeAB .homeEntry .homeButton{min-height:44px;font-size:clamp(12px,1.02vw,17px);padding:6px clamp(8px,.95vw,17px)}
+.homeAB .homeDemos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,.8vw,15px);margin:0 clamp(12px,1vw,18px)}
+.homeAB .homeDemo{overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;background:#0f2237;border:1px solid #375a7e;border-radius:12px;padding:0;color:var(--home-ink);text-align:center}
+.homeAB .homeDemoArt{width:100%;aspect-ratio:1.82;object-fit:cover;background:#0c2233}
+.homeAB .homeDemo strong{font-weight:760;font-size:clamp(14px,1.36vw,24px);padding:.55em .3em;background:linear-gradient(#1d374e,#0b1c30);min-height:45px;display:grid;place-content:center}
+.homeAB .homeNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(7px,.9vw,15px);background:linear-gradient(115deg,#0a2036,#091c2c)}
+.homeAB .homeNavItem{display:flex;justify-content:center;gap:.65em;min-height:44px;border:0;border-right:1px solid #5a7d95;border-radius:0;background:none;color:var(--home-ink);font-size:clamp(13px,1.45vw,24px);font-weight:760;width:100%;min-width:0}
+.homeAB .homeNavItem:last-child{border-right:0}.homeAB .homeNavItem svg{height:1.2em;width:1.2em}
+@media(max-width:1010px){
+ .homeAB .homeEntry{grid-template-columns:minmax(43px,22%) minmax(0,1fr) auto;gap:6px 9px;padding-right:8px}
+ .homeAB .homeEntryStatus{grid-column:2;grid-row:2;justify-self:start;margin-bottom:7px}
+ .homeAB .homeEntryCopy{padding-top:7px}
+ .homeAB .homeEntry>.homeThumb,.homeAB .homeEntry>.homeButton{grid-row:1/3}
+ .homeAB .homeEntry>.homeButton{grid-column:3}
+}
+@media(max-width:960px){
+ .homeAB .homePanels{grid-template-columns:1fr}.homeAB .homeEntry{grid-template-columns:minmax(70px,22%) minmax(0,1fr) auto auto;gap:8px}
+ .homeAB .homeEntryCopy{padding:0}.homeAB .homeEntryStatus,.homeAB .homeEntry>.homeThumb,.homeAB .homeEntry>.homeButton{grid-column:auto;grid-row:auto;margin:0}
+}
+@media(max-width:660px){
+ .intro.homeAB .homeHeader{padding:8px 10px;gap:6px}.homeAB .homeHeader>svg:first-child{width:19px;height:19px}.homeAB .homeHeader strong{font-size:12px}.homeAB .homeHeader .languagePicker{font-size:11px;padding:5px 1px;max-width:74px}
+ .homeAB .homeOffline{font-size:10px;padding:4px 4px}.homeAB .homeOffline svg{display:none}
+ .homeAB .homeWrap{padding:10px;gap:10px}
+ .homeAB .homeHero{display:grid;min-height:auto}
+ .homeAB .homeHeroContent{width:100%;padding:19px 12px 11px}
+ .homeAB .homeHeroArt{position:relative;order:2;z-index:0;width:100%;height:auto;aspect-ratio:2.4;object-fit:cover}
+ .homeAB .homeHero::before{display:none}
+ .homeAB .homeActions .homeButton{padding:9px 10px;min-width:0;flex:1;white-space:normal}
+ .homeAB .homeEntry{grid-template-columns:minmax(45px,19%) minmax(0,1fr) auto;gap:6px 8px}
+ .homeAB .homeEntryStatus{grid-column:2;grid-row:2;justify-self:start;margin-bottom:6px}
+ .homeAB .homeEntryCopy{padding-top:7px}.homeAB .homeEntry>.homeThumb,.homeAB .homeEntry>.homeButton{grid-row:1/3}.homeAB .homeEntry>.homeButton{grid-column:3}
+ .homeAB .homeEntry .homeButton svg{display:none}
+ .homeAB .homeNav{grid-template-columns:1fr 1fr;gap:3px 8px}.homeAB .homeNavItem:nth-child(2){border-right:0}
+}
