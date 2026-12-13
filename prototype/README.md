@@ -41,3 +41,17 @@ STEP / STP（20 MB 內）使用本機 OCCT WebAssembly 轉為展示網格。建�
 在 open-machining-agent/prototype 執行 python build.py，會用相鄰 rev-c 的回放和 Three.js 組合 index.html。python test.py 需要 Playwright 和 /usr/bin/chromium，測試自動提供本機靜態檔案。圖示使用 Lucide 0.468.0。授權見隨附檔案。
 
 重建需保留 design、cad、相鄰的 rev-c/index.html 與 rev-c/three.min.js。使用 occt-import-js 0.0.23，授權見 cad 目錄。python review.py 驗證 M-014 互動與真實 STEP 匯入，需相鄰 cases/phone-case-rev-c/product.step。測試只在回送位址提供靜態檔案。python test.py 驗證 Rev C 資料和雙窗操作。
+
+### 工程模型與產線視圖
+
+開啟單檔 index.html，選 Rev C 或 M-014，切到工程工作台或 3D 工廠。拖曳旋轉、Shift 拖曳平移、滾輪縮放，點工件或標籤連動 BOM。工廠的尺規按鈕可切換各站的 XYZ 行程框。工程台以 mm 建模，工廠每單位代表 25 mm，工件和托盤為方便點選而放大。Rev C 的產品、模仁及 E01 取自內嵌網格，其餘組件為示意幾何。
+
+stationTravel 內的 Makino F5、Sodick AG40L、ALN400G 和 Mitutoyo CRYSTA-Apex S574 數值為待核對的測試參數。外殼、手臂姿勢、夾具、輸送路徑和設備相對位置沒有原廠裝配圖驗證。不可依照本畫面決定廠房配置、設備採購或實機加工。
+
+執行 python build.py 後用 python test_scene.py 檢查 Rev C 的選取、旋轉、縮放、參考行程、分割視窗、時間軸與返工。python review.py 另檢查 M-014、STEP 匯入與試模流程。測試依賴 Playwright 和 /usr/bin/chromium。
+
+### 暗色版示範
+
+兩個範例共用操作方式，各自保存本次分頁工作階段的模擬資料。從流程管理進入 CAE 切換材料，在 CAPP 確認製程，APS 切換預排時間，再到 CAM 建立版本及選用刀具。加工模擬可以逐站推進或直接完成回放。檢驗紀錄與回放進度分開，需另由量測報告完成返工與複測，才能在組立檢查核對三項後演練試模。量測 CSV 為範例資料。重新整理會重置示範狀態。
+
+python test_demo.py 會在兩個案例檢查四分頁、分組收合、流程節點、排程、編程、選刀、下載與試模互動。

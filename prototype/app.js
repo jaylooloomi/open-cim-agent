@@ -270,7 +270,7 @@ document.addEventListener('click',e=>{
  const [a,x,y]=el.dataset.a.split(':'),n=+x
  const inDialog=!!el.closest('dialog')
  if(inDialog&&!['filter','fold','close'].includes(a)){$('dialog').close();$('dialog').replaceChildren()}
- if(a.startsWith('m')&&!['mesh'].includes(a))return mClick(a.slice(1),n,+(el.closest('.sheet14')?.dataset.k||0))
+ if(a.startsWith('m')&&!['mesh'].includes(a))return mClick(a.slice(1),n,+(inDialog?$('dialog').dataset.pane||0:el.closest('.sheet14')?.dataset.k||0))
  if(designModal(a,n))return
  if(inDialog&&['filter','fold'].includes(a)){
  if(a==='filter')filter=n;else S.fold[n]=!S.fold[n]

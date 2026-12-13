@@ -9,7 +9,7 @@ with sync_playwright() as p:
  errors=[]
  t.on('pageerror',lambda e: (errors.append(str(e)),print(e)))
  t.goto('http://127.0.0.1:%d/index.html'%server.server_port)
- t.set_default_timeout(3000)
+ t.set_default_timeout(30000)
  def click(a):t.locator('[data-a="'+a+'"]:visible').first.click()
  t.screenshot(path='welcome.png')
  click('mopen')

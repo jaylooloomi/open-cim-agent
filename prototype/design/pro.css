@@ -173,10 +173,6 @@ dialog:has(.large14),dialog:has(.scanlarge){width:min(90vw,900px)}
 .boardInfo .block14 .amber14{position:relative}
 .sheet14 .mh{flex:none}
 .fit14{background:#07111f}
-.fit14:has(.p0),.fit14:has(.p1){background:#fcfcfb}
-.pro:has(.p0,.p1) footer{background:#f5f9fb;border-color:#c8d8e2}
-.pro:has(.p0,.p1) footer button:not(.current14,.on):not(:hover){color:#14283a}
-.pro:has(.p0,.p1) footer .current14,.pro:has(.p0,.p1) footer .on{background:#00796e;box-shadow:none}
 .pro .boardBody{grid-template-columns:63% 1fr}
 .pro .benchGrid{grid-template-columns:20% 43% 1fr}
 .pro .cellGrid{grid-template-columns:23% 1fr 23%}
@@ -269,3 +265,81 @@ dialog:has(.large14),dialog:has(.scanlarge){width:min(90vw,900px)}
 .world .worldtools{max-width:100%}
 .world .worldtools button:hover{background:#157ceb}
 .pro .mview select{font-size:14px}
+
+/* Keep the timeline and chain inside the design frame, even in split mode. */
+.pro .sheet14.p3{display:grid;grid-template-rows:55px 56px minmax(0,1fr) 96px;padding-bottom:10px}
+.pro .p3 .cellGrid{height:auto;grid-template-rows:minmax(0,1fr) 104px;grid-template-columns:23% minmax(0,1fr) 23%}
+.pro .timeline14{display:grid;grid-template-rows:36px 1fr;min-width:0}
+.pro .timeline14 .mh{height:36px}
+.pro .timeline14 .flex{gap:14px;padding:0 3%;font:600 20px/1.2 Arial,"Microsoft JhengHei",sans-serif}
+.pro .timeline14 button{flex:1 1 0;max-width:235px;height:48px;padding:0 18px 0 10px;clip-path:none;border-radius:8px;box-shadow:inset 0 1px #ffffff18}
+.pro .scene14 .worldtools button{position:static}
+.pro .world button.anchor3[hidden]{display:none}
+.pro .world .anchor3{font-size:16px;font-weight:600;box-shadow:0 3px 8px #02091370}
+.pro .p3 .world .hint3{font-size:14px}
+.pro .p3 .world .minihead{font-size:14px}
+.pro .fit14{overflow:clip}
+
+/* Common workbench palette for the two production views and the shared chrome. */
+.pro{color-scheme:dark;--fg:#edf4ff;--mut:#abc0d6;--line:#32465e;--p:#101c2c;color:var(--fg)}
+.pro :is(.p0,.p1){background:radial-gradient(ellipse at top,#101a27,#060e17);color:var(--fg)}
+.pro :is(.p0,.p1) :is(section,.rail,.mhead,.context14,.flowrow),.pro .proBody aside{background:linear-gradient(125deg,#142239,#0b1625);border-color:var(--line);color:var(--fg)}
+.pro :is(.p0,.p1) :is(.tr,.block14,.guidetitle,.flowrow>div){border-color:var(--line)}
+.pro :is(.p0,.p1) :is(.mbrand svg,.context14 svg,.context14 span),.pro aside .mh{color:#64baff}
+.pro :is(.p0,.p1) .mhead .flag,.pro :is(.p0,.p1) .amber14,.pro .boardTop .hold,.pro .chip.c2,.pro .flowcols section+section .mh{background:#322517;color:#ffcf78;border:1px solid #926224}
+.pro .p1 .demo14,.pro .chip.c0,.pro .boardTop .hold.pass{background:#0b362b;color:#76ebbc;border-color:#22614d}
+.pro .chip.c1{background:#113664;color:#94ceff}
+.pro .chip.c3,.pro .tr.thead,.pro .p0 .group14,.pro .flowcols .mh{background:#1a2b42;color:#d5e5fc}
+.pro .filters14 input,.pro aside .ask{background:#081421;color:#eef6ff;border:1px solid #415873}
+.pro :is(.filters14,.block14,.arrows,.flowrow,.flowcols section,.boardInfo .mh) button{background:linear-gradient(#20334d,#132236);border-color:#425e7d;color:#e3efff}
+.pro .arrows button{border:0}
+.pro .p0 .selrow,.pro .p0 .mhead button:nth-of-type(2),.pro .p1 .rail .on,.pro .p1 .flowrow.selected14{background:linear-gradient(100deg,#104581,#132c4a);color:white;box-shadow:inset 4px 0 #42adff;border-color:#308de1}
+.pro :is(.p0,.p1) :is(.arrows,.filters14) button.on,.pro .guidetitle strong,.pro .num14,.pro aside button,.pro .ask svg{background:#095ebc;color:white}
+.pro .num14:after{background:#3971ab}
+.pro :is(.p0,.p1) button:hover,.pro .p1 .flowrow:hover{background:#145294;color:white}
+.pro .p1 .flowrow small{color:#bbcee4}
+.pro :is(.p0,.p1):not(.rev) .artbox{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.pro .tree14 button,.pro .group14{justify-content:flex-start;gap:9px}
+.pro button.disclosure{padding-left:6px;font-weight:600}
+.pro button.disclosure svg:first-child{width:20px;height:20px;color:#9dbada;stroke-width:2.5}
+.pro button.disclosure:hover svg:first-child{color:white}
+.pro .tree14 button:not(.disclosure){padding-left:35px}
+.pro .rcTree button[data-a^="mfeature"]{padding-left:58px}
+.pro .tree14 button svg{flex:none;width:20px;height:20px}
+.pro .disclosure:focus-visible{outline:2px solid #5abcff;outline-offset:-2px}
+
+.screen.intro,.screen.personal,body dialog{
+ color-scheme:dark;--bg:#08111e;--p:#101d2f;--fg:#edf5ff;--line:#314860;--mut:#a6bcd6;--t:#62b5ff;--sel:#143d65;--w:#ffd180;--wb:#352612;
+ color:var(--fg);background:radial-gradient(ellipse at 55% 0,#122842,#08111e 75%);border-color:var(--line)
+}
+.intro header,.intro :is(.choice,.sample,.recentitem),body dialog button,.intro .foot button{background:linear-gradient(120deg,#14253b,#0f1c2c);border-color:#314960;color:#edf5ff}
+.intro .choice{background:linear-gradient(120deg,#14253b 40%,#143052)}
+.intro .choice:is(:focus-visible,:hover),.intro .sample:hover,.intro .recentitem:hover{border-color:#4fa7ff;background:#193455}
+.intro :is(.trail,.cta,.foot,.art,header svg:first-child){color:#68baff}
+.intro .foot span{color:#a6bcd6}
+.intro .sample button,body dialog button.solid,body dialog button:hover{background:#0966ce;border-color:#3292ef;color:white}
+.intro .sample mark,.intro header mark,body dialog mark{background:#193854;color:#9cd2ff}
+body dialog #params label{background:none;color:#d6e7ff}
+body dialog :is(input,select){background:#091627;color:#f1f6ff;border:1px solid #39516d;border-radius:6px;padding:9px}
+body dialog #err{color:#ff9682}
+.pro aside .mh{white-space:nowrap;gap:8px;padding:4px 8px}
+.pro aside .mh button{background:none;color:#bed4ef;padding:6px}
+.pro aside .mh button:hover{background:#184374}
+.pro :is(.p0,.p1) button.amber14{background:#322517;color:#ffcf78;border:1px solid #926224}
+body dialog:has(.demoPanel){width:min(760px,94vw)}
+.demoPanel .flex{flex-wrap:wrap;gap:7px}
+.demoPanel button{width:auto;margin:4px 0;padding:9px 14px}
+.demoPanel .summary{margin:12px 0;padding:12px 16px;border:1px solid #344e6b;border-radius:8px;background:#0a1729;color:#c1d6f1;line-height:1.7}
+.demoPanel table{margin:12px 0}
+.demoPanel tr:first-child{background:#1a304c;color:#bedfff}
+.demoPanel progress{accent-color:#3698ff;width:100%;height:13px}
+.demoPanel .selectedOp{background:#173f68}
+.demoPanel .note{color:#ffcf78}
+@media(min-width:900px) and (max-height:1020px){
+ .intro .landing{margin:26px auto}
+ .intro .choices{margin:22px 0 25px}
+ .intro .foot{margin-top:14px}
+}
+.pro .p1 .flowrow{cursor:pointer}
+.pro .p1 .flowrow button:hover{background:#0b69cc}
+.pro .tree14 button.disclosure:focus-visible{box-shadow:inset 0 0 0 2px #61b4ff}

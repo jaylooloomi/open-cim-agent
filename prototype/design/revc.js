@@ -17,7 +17,7 @@ function rcBoard(){
  const r=rcStatus()
  const count=phases=>jobs().filter(j=>phases.includes(j.phase)).length
  function group(k,title,items){
- return mb('fold:'+k,title+'（'+items.length+'）',folders[k]?'chevron-right':'chevron-down','group14')+(folders[k]?'':items.map(n=>{
+ return disclosure('fold:'+k,k,title+'（'+items.length+'）',k?'zap':'layers','group14')+(folders[k]?'':items.map(n=>{
  const j=jobs()[n]
  return `<button class="tr ${S.part===n?'selrow':''}" data-item="${n}" data-a="mrow:${n}"><div>${icon(k?'zap':'box')}${partName(n)} / Rev C</div><div>${machines[loc(j)]}</div><div><div class="chip c${j.phase===6?0:j.phase===3?2:j.phase?1:3}">${status[j.phase]}</div></div><div>${actions[j.phase]||'待組立'}</div></button>`
  }).join(''))
@@ -49,7 +49,7 @@ function rcBench(k){
  return `<div class="mhead">${mbrand()}<div class="worktitle"><i>B /</i> 工程工作台</div><div class="demo14">Rev C · STEP</div><b></b>${mflag()}${mshort()}</div><div class="benchNav">${mnav(0)}</div>
  <div class="project14">${thumb(0)}<div><strong>MO-001 | 手機殼模具 Rev C</strong><small>選取　${partName(S.part)}</small></div><b></b>${mb('import','匯入 STEP','upload')}${mb('create','建立設計','pencil')}${mb('page:3','產線總覽','factory')}<b></b><div><small>公模干涉體積</small><strong>${r.meas} mm³</strong></div>${rcButton()}</div>
  <div class="benchGrid"><section>${mh('設計與 BOM','',mb('bom','','ellipsis-vertical','','物料清單'))}
- <div class="tree14 rcTree">${mb('fold:0','Rev C　模具組立','boxes')}${folders[0]?'':revList().map(n=>mb('row:'+n,partName(n),n>=16?'boxes':'box',S.part===n?'sel14':'')+(n===0&&S.part===0?features().map((f,i)=>mb('feature:'+i,'　　F0'+(i+1)+' '+f,'crosshair',S.feat===i?'focus14':'')).join(''):'')).join('')}</div></section>
+ <div class="tree14 rcTree">${disclosure('treefold','revTree','Rev C　模具組立','boxes')}${folders.revTree?'':revList().map(n=>mb('row:'+n,partName(n),n>=16?'boxes':'box',S.part===n?'sel14':'')+(n===0&&S.part===0?features().map((f,i)=>mb('feature:'+i,'F0'+(i+1)+' '+f,'crosshair',S.feat===i?'focus14':'')).join(''):'')).join('')}</div></section>
  <section class="benchModel"><div class="tabs14">${['3D 設計','CAE','CAPP','CAM & NC','加工模擬'].map((x,i)=>mb('tool:'+([0,1,2,3,5][i]),x,'',i===0?'sel14':'')).join('')}</div>${livePanel(k,false)}</section>
  <section class="inspector">${mh('工程檢視器','clipboard-list',rcButton())}<div class="tabs14">${['裝夾與基準','量測證據','試模審查'].map((s,i)=>mb('inspect:'+i,s,'',d.tab===i?'sel14':'')).join('')}</div>
  ${mb('datum','WCS-01 · 跨站共用基準','crosshair','datum14')}
@@ -76,19 +76,14 @@ const rcRoutes=[['公模成形','CNC'],['電極加工','CNC'],['電極量規','�
 function rcAction(a,n,k){
  const d=order14()
  switch(a){
- case 'node':case 'row':pickPart(n);break
+ case 'node':case 'row':pickPart(n);folders.revTree=false;folders[n>=16?1:0]=false;break
  case 'feature':S.feat=n;break
  case 'review':case 'notice':mModal('B · 雙肋槽幾何紀錄',rcHistory());return true
  case 'history':mModal(partName(S.part),job()?history():'原始產品 STEP');return true
  case 'advance':checkpoint();advance(jobs()[0]);d.route=jobs()[0].phase===4?3:4;break
  case 'jump':S.stage=[0,1,3,4,6,7][n];S.panes[k]=1;break
- case 'stage':S.stage=n;break
  case 'bom':mModal('Rev C · 零件與電極',revList().map(i=>mb('row:'+i,partName(i),'box')).join(''));return true
- case 'assembly':mModal('組立待審查','尚未驗證模架、裝夾和連續開模。');return true
  case 'clear':S.jobs[0]=seed().jobs[0];S.rcView=fresh();select(0);break
- case 'tool':
- if(n===0||n===7)return false
- mModal(mNav[n],n===8?rcHistory():n===2?mtable(rcRoutes):['','材料與邊界條件待確認','','未產生機台 NC 程式','E01 · 雙肋槽電極','STEP 幾何回放，不含實機刀路','示意排程 · '+time(S.clock)][n]);return true
  default:return false
  }
  render();return true

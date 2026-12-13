@@ -14,14 +14,14 @@ function startPage(){
  <input type="file" hidden id="file" accept=".step,.stp">
  <div class="recent"><h2>專案與範例</h2>${library.map((d,i)=>tap('resume:'+i,icon('box')+'<strong>'+esc(d.name)+'</strong><b></b>'+d.dims+'　'+icon('arrow-right'),'開啟設計','recentitem')).join('')}
  <div class="sample featured">${art('bench',351,244,708,619,'sampleart')}<div>${tag('完整操作範例')}<h2>M-014 感測器外殼模具</h2><p>管制看板、引導流程、工程工作台與 3D 產線</p></div><b></b>${mb('open','開啟工作台','arrow-up-right','solid')}</div>
- <div class="sample"><div class="sampleart">${example}</div><div>${tag('互動範例')}<h2>Rev C 手機殼模具</h2><p>18 件零件與電極　 /　 10 道製造階段　 /　 15 台虛擬設備</p></div><b></b>${mb('rev','開啟 3D 工作台','arrow-up-right','solid')}</div></div>
+ <div class="sample"><div class="sampleart">${example}</div><div>${tag('互動範例')}<h2>Rev C 手機殼模具</h2><p>18 件零件與電極　 /　 8 個流程節點　 /　 15 台虛擬設備</p></div><b></b>${mb('rev','開啟 3D 工作台','arrow-up-right','solid')}</div></div>
  <div class="foot">${btn('sample','舊版操作沙盒','history')}${icon('sparkles')} AI Agent　<span>開啟專案後，可在右側查詢設計或製造進度。</span></div></div></div>`
 }
 function drawing(sketch){
  return `<svg class="art" viewBox="0 0 210 164" fill="none" stroke="currentColor" stroke-width="1.4">
  <g stroke-dasharray="4 4" opacity=".48"><path d="M4 48L202 151M7 119L201 20M102 0V162M8 70L154 145M22 140L200 51"/></g>
- <path d="M25 61L111 20L185 56L101 100Z" fill="#dbf1ef"/><path d="M25 61V96L101 136V100Z" fill="#b2dedb"/><path d="M101 100V136L185 92V56Z" fill="#88c8c6"/>
- <path d="M51 61L110 33L159 56L100 86Z" fill="#f7ffff"/><path d="M51 61L110 33L159 56L140 65L110 51L70 70Z" fill="#90cac7"/>
+ <path d="M25 61L111 20L185 56L101 100Z" fill="#326594"/><path d="M25 61V96L101 136V100Z" fill="#194472"/><path d="M101 100V136L185 92V56Z" fill="#102f54"/>
+ <path d="M51 61L110 33L159 56L100 86Z" fill="#122744"/><path d="M51 61L110 33L159 56L140 65L110 51L70 70Z" fill="#286098"/>
  ${sketch?'<path d="M25 106V123M101 146V163M25 115L101 155M193 56H208M193 92H208M201 56V92"/><circle cx="25" cy="115" r="2"/><circle cx="101" cy="155" r="2"/>':'<g fill="white">'+[[25,61],[111,20],[185,56],[101,100],[25,96],[101,136],[185,92]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3"/>').join('')+'</g>'}</svg>`
 }
 function newPart(d={name:'外殼試件',length:154,width:78,height:12,wall:2,type:0}){
